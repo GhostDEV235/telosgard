@@ -3,6 +3,13 @@ name = "telosgard"
 main = "src/index.ts"
 compatibility_date = "2026-10-01"
 
+# Custom domains (Cloudflare creates the DNS records and certificates on deploy). The workers.dev
+# address keeps working too. Sign-in cookies belong to each address, so people sign in once on each.
+routes = [
+  { pattern = "telosgard.com", custom_domain = true },
+  { pattern = "www.telosgard.com", custom_domain = true },
+]
+
 [assets]
 directory = "../dist"
 binding = "ASSETS"
