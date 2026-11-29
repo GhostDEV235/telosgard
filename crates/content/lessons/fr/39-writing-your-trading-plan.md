@@ -140,7 +140,7 @@ must_include = ["les Règles strictes sont des chiffres vérifiés par le calcul
 misconceptions = ["on peut modifier le plan pour qu’il colle à un trade déjà pris", "les Règles souples sont de simples suggestions"]
 
 [[explain_back.fixtures]]
-answer = "Les Règles strictes sont des chiffres que l’appli vérifie par le calcul : 1 % de risque maximum, une perte totale maximale pour la série, au moins 2 pour 1, une Perte maximale du jour de 2R, 2 trades par jour et mes séances. Un stop sur chaque trade, les Fenêtres sans trade et la checklist sont toujours actifs. Les Règles souples, ce sont mon setup et le fait que chaque trade soit l’un des Scénarios du jour, et le Professeur Aurel les juge d’après ce que j’écris. Chaque trade est vérifié selon la version du plan en vigueur quand je l’ai pris, et je ne change les règles qu’entre les trades, après un bilan."
+answer = "Les Règles strictes sont des chiffres que l’appli vérifie par le calcul : 1 % de risque maximum, une perte totale maximale pour la série, au moins 2 pour 1, une Perte maximale du jour de 2R, 2 trades par jour et mes séances. Un stop sur chaque trade, les Fenêtres sans trade et la checklist sont toujours actifs. Les Règles souples, ce sont mon setup et le fait que chaque trade soit l’un des Scénarios du jour, et le Professeur Aurel les juge d’après ce que j’écris. Chaque trade est vérifié selon la version du plan en vigueur quand je l’ai pris, et je ne change les règles qu’entre les trades, après un bilan, jamais pour excuser un trade déjà pris."
 expect = "got_it"
 
 [[explain_back.fixtures]]

@@ -144,7 +144,7 @@ answer = "I look at the swings: higher highs and higher lows is an uptrend, lowe
 expect = "got_it"
 
 [[explain_back.fixtures]]
-answer = "Higher highs and higher lows is an uptrend, lower ones a downtrend. A BOS breaks a swing with the trend, a CHoCH breaks one against it, so the trend has changed."
+answer = "Higher highs and higher lows is an uptrend, lower ones a downtrend, otherwise a range. A BOS breaks a swing with the trend, so the trend continues, and a CHoCH breaks one against it."
 expect = "almost"
 
 [[explain_back.fixtures]]

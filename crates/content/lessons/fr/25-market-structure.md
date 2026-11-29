@@ -144,7 +144,7 @@ answer = "Je regarde les swings : des sommets et des creux plus hauts, c’est
 expect = "got_it"
 
 [[explain_back.fixtures]]
-answer = "Des sommets et des creux plus hauts, c’est une tendance haussière, plus bas une baissière. Un BOS casse un swing avec la tendance, un CHoCH en casse un contre elle, donc la tendance a changé."
+answer = "Des sommets et des creux plus hauts, c’est une tendance haussière, plus bas une baissière, sinon c’est un range. Un BOS casse un swing avec la tendance, donc la tendance continue, et un CHoCH en casse un contre elle."
 expect = "almost"
 
 [[explain_back.fixtures]]

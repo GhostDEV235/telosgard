@@ -140,7 +140,7 @@ must_include = ["Hard Rules are numbers checked by calculation: max risk per tra
 misconceptions = ["you can update the plan to fit a trade you already took", "Soft Rules are optional suggestions"]
 
 [[explain_back.fixtures]]
-answer = "The Hard Rules are numbers the app checks by calculation: 1% max risk, a max total loss for the run, at least 2:1, a 2R Daily Loss Limit, 2 trades a day and my sessions. A stop on every trade, the No-Trade Windows and the checklist are always on. The Soft Rules are my setup and that each trade is one of the day's Scenarios, and Professor Aurel judges those from what I write. Each trade is checked against the plan version in force when I took it, and I only change rules between trades after a review."
+answer = "The Hard Rules are numbers the app checks by calculation: 1% max risk, a max total loss for the run, at least 2:1, a 2R Daily Loss Limit, 2 trades a day and my sessions. A stop on every trade, the No-Trade Windows and the checklist are always on. The Soft Rules are my setup and that each trade is one of the day's Scenarios, and Professor Aurel judges those from what I write. Each trade is checked against the plan version in force when I took it, and I only change rules between trades after a review, never to excuse a trade I already took."
 expect = "got_it"
 
 [[explain_back.fixtures]]

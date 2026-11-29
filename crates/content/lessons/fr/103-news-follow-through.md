@@ -138,7 +138,7 @@ must_include = ["ne jamais trader l’annonce elle-même : respecter la Fenêt
 misconceptions = ["le meilleur moment, c’est la première minute après l’annonce", "après une annonce, on peut oublier la règle du 2 pour 1 parce que les mouvements sont grands"]
 
 [[explain_back.fixtures]]
-answer = "Je ne trade jamais l’annonce elle-même. Je respecte la Fenêtre sans trade, puis j’attends la clôture de la première bougie H1 après l’annonce ; pour le FOMC, je laisse aussi commencer la conférence de presse de 14 h 30. Ensuite je regarde si le prix a tenu d’un côté et cassé la structure H1, et si c’est d’accord avec la tendance H4 et la surprise. S’il s’est entièrement retourné, pas de trade. S’il y a une direction, j’attends un repli vers une zone et une bougie de confirmation, je mets le stop à 1 à 1,5 fois l’ATR actuel au-delà de la mèche, ce qui veut dire une taille plus petite, et je ne le prends qu’à 2 pour 1 ou mieux."
+answer = "Je ne trade jamais l’annonce elle-même. Je respecte la Fenêtre sans trade, puis j’attends la clôture de la première bougie H1 après l’annonce ; pour le FOMC, je laisse aussi commencer la conférence de presse de 14 h 30. Ensuite je regarde si le prix a tenu d’un côté et cassé la structure H1, et si c’est d’accord avec la tendance H4 et la surprise. S’il s’est entièrement retourné, pas de trade. S’il y a une direction, j’attends un repli vers une zone et une bougie de confirmation, je mets le stop à 1 à 1,5 fois l’ATR actuel au-delà de la mèche, et comme l’ATR est plus grand après une annonce, ça veut dire un stop plus loin et une taille plus petite, et je ne le prends qu’à 2 pour 1 ou mieux."
 expect = "got_it"
 
 [[explain_back.fixtures]]

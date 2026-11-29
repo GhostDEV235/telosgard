@@ -138,7 +138,7 @@ must_include = ["never trade the release itself: respect the No-Trade Window and
 misconceptions = ["the best moment is the first minute after the release", "after news you can drop the 2:1 rule because the moves are big"]
 
 [[explain_back.fixtures]]
-answer = "I never trade the release itself. I respect the No-Trade Window and then wait for the first H1 candle after the release to close; for the FOMC I also let the 2:30 press conference start. Then I check whether price held one way and broke H1 structure, and whether that agrees with the H4 trend and the surprise. If it fully reversed there's no trade. If there is a direction, I wait for a pullback to a zone and a confirmation candle, put the stop 1 to 1.5 times the current ATR beyond the wick, which means a smaller size, and only take it at 2:1 or better."
+answer = "I never trade the release itself. I respect the No-Trade Window and then wait for the first H1 candle after the release to close; for the FOMC I also let the 2:30 press conference start. Then I check whether price held one way and broke H1 structure, and whether that agrees with the H4 trend and the surprise. If it fully reversed there's no trade. If there is a direction, I wait for a pullback to a zone and a confirmation candle, put the stop 1 to 1.5 times the current ATR beyond the wick, and since ATR is bigger after news that means a further stop and a smaller size, and only take it at 2:1 or better."
 expect = "got_it"
 
 [[explain_back.fixtures]]
