@@ -35,6 +35,9 @@ bucket_name = "telosgard-files"
 # Claude calls per 24 hours: the owner (OWNER_EMAILS, a secret) and everyone else (testers).
 CLAUDE_DAILY_LIMIT = "300"
 TESTER_DAILY_LIMIT = "50"
+# Invite Requests from the landing page: "true" only once the privacy notice is public
+# (docs/landingPRD.md §5; flip together with INVITES_OPEN in scripts/landing.py).
+INVITE_REQUESTS_OPEN = "false"
 
 # Account Deletion (ADR 0008): erase accounts whose 7-day grace has ended, daily at 03:17 UTC.
 [triggers]

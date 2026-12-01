@@ -1,4 +1,5 @@
-//! Enrollment (D1): shareable Invite Codes and single-use Invite Links. Telosgard stays invite-only.
+//! Enrollment (D1): Invite Requests from the landing page, shareable Invite Codes and single-use
+//! Invite Links. Telosgard stays invite-only.
 
 use crate::api;
 use leptos::prelude::*;
@@ -32,6 +33,48 @@ struct Code {
     revoked_at: Option<f64>,
 }
 
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Request {
+    id: String,
+    email: String,
+    level: String,
+    news: bool,
+    lang: String,
+    #[serde(rename = "ref")]
+    source: Option<String>,
+    created_at: f64,
+    answered_at: Option<f64>,
+}
+
+fn level_label(l: &str) -> &'static str {
+    match l {
+        "demo" => "Some demo trading",
+        "live" => "Trading live",
+        _ => "New to trading",
+    }
+}
+
+/// "12 waiting · 5 this week · New 7, Demo 4, Live 1 · from youtube 3, x 2".
+fn summary(rs: &[Request]) -> String {
+    let week = js_sys::Date::now() - 7.0 * 86_400_000.0;
+    let waiting = rs.iter().filter(|r| r.answered_at.is_none()).count();
+    let this_week = rs.iter().filter(|r| r.created_at >= week).count();
+    let n = |l: &str| rs.iter().filter(|r| r.level == l).count();
+    let mut refs: Vec<(String, usize)> = Vec::new();
+    for r in rs {
+        if let Some(s) = &r.source {
+            match refs.iter_mut().find(|(k, _)| k == s) {
+                Some(e) => e.1 += 1,
+                None => refs.push((s.clone(), 1)),
+            }
+        }
+    }
+    refs.sort_by(|a, b| b.1.cmp(&a.1));
+    let from = if refs.is_empty() { String::new() } else { format!(" · from {}", refs.iter().take(3).map(|(k, v)| format!("{k} {v}")).collect::<Vec<_>>().join(", ")) };
+    format!("{waiting} waiting · {this_week} this week · New {}, Demo {}, Live {}{from}", n("new"), n("demo"), n("live"))
+}
+
 #[derive(Debug, Clone, PartialEq, Deserialize, Default)]
 struct Data {
     links: Vec<Link>,
@@ -56,6 +99,48 @@ pub fn Enrollment() -> impl IntoView {
         });
     };
     reload();
+
+    // Invite Requests (landing page): answer one with an Invite Link, or delete.
+    let requests = RwSignal::new(None::<Vec<Request>>);
+    let reload_requests = move || {
+        spawn_local(async move {
+            let r = api::get("/api/admin/enrollment/requests").await;
+            match r.parse::<Vec<Request>>() {
+                Some(v) if r.ok() => requests.set(Some(v)),
+                _ => err.set(Some(r.message())),
+            }
+        });
+    };
+    reload_requests();
+    let selected = RwSignal::new(Vec::<String>::new());
+    let answered = RwSignal::new(None::<(String, String)>); // (request id, link)
+    let answer = move |id: String| {
+        spawn_local(async move {
+            let r = api::post(&format!("/api/admin/enrollment/requests/{id}/invite"), json!({})).await;
+            match r.body.get("url").and_then(Value::as_str) {
+                Some(u) if r.ok() => {
+                    answered.set(Some((id, u.to_string())));
+                    reload_requests();
+                    reload();
+                }
+                _ => err.set(Some(r.message())),
+            }
+        });
+    };
+    let delete_selected = move |_| {
+        let ids = selected.get_untracked();
+        if ids.is_empty() {
+            return;
+        }
+        spawn_local(async move {
+            let r = api::call("DELETE", "/api/admin/enrollment/requests", Some(json!({ "ids": ids }))).await;
+            if !r.ok() {
+                err.set(Some(r.message()));
+            }
+            selected.set(Vec::new());
+            reload_requests();
+        });
+    };
 
     // New Invite Code.
     let code = RwSignal::new(String::new());
@@ -125,6 +210,71 @@ pub fn Enrollment() -> impl IntoView {
             <p class="mt-2 max-w-[62ch] text-callout text-text-muted">"Telosgard is invite-only. A code lets a group join until it runs out or expires; a link lets one person join, once, within 7 days."</p>
         </header>
         {move || err.get().map(|e| view! { <p role="alert" class="mb-4 rounded-btn bg-bad-bg px-3 py-2 text-callout text-bad-ink">{e}</p> })}
+
+        <section class="mb-6 rounded-card bg-surface p-5 shadow-card" aria-labelledby="requests-h">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 id="requests-h" class="text-title2">"Invite Requests"</h2>
+                    <p class="mt-1 text-footnote text-text-muted">{move || requests.get().map(|v| summary(&v)).unwrap_or_default()}</p>
+                </div>
+                <button type="button" class=PILL_GHOST disabled=move || selected.get().is_empty() on:click=delete_selected>
+                    {move || match selected.get().len() { 0 => "Delete selected".to_string(), n => format!("Delete {n} selected") }}
+                </button>
+            </div>
+            <p class="mt-2 text-footnote text-text-muted">"From the landing page. Create invite makes a single-use Invite Link; send it to the person yourself. Answered requests are deleted after 12 months."</p>
+            {move || {
+                let rs = requests.get().unwrap_or_default();
+                if rs.is_empty() {
+                    view! { <p class="mt-4 text-callout text-text-muted">"No requests yet."</p> }.into_any()
+                } else {
+                    view! {
+                        <ul class="mt-4 divide-y divide-line/40">
+                            {rs.into_iter().map(|r| {
+                                let id = r.id.clone();
+                                let id_sel = r.id.clone();
+                                let id_chk = r.id.clone();
+                                let id_link = r.id.clone();
+                                let email = r.email.clone();
+                                let meta = format!("{} · {} · {}{}{}", level_label(&r.level), if r.lang == "fr" { "French" } else { "English" }, api::date(r.created_at),
+                                    r.source.as_ref().map(|s| format!(" · ref {s}")).unwrap_or_default(), if r.news { " · wants news" } else { "" });
+                                let state = r.answered_at.map(|t| format!("Invited {}", api::date(t)));
+                                view! {
+                                    <li class="py-3">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <label class="flex min-w-0 items-start gap-3">
+                                                <input type="checkbox" class="mt-1 size-4 accent-fill"
+                                                    prop:checked=move || selected.get().contains(&id_chk)
+                                                    on:change=move |ev| { let on = event_target_checked(&ev); let id = id_sel.clone(); selected.update(|v| { v.retain(|x| *x != id); if on { v.push(id); } }); } />
+                                                <span class="min-w-0">
+                                                    <span class="block break-all text-callout font-semibold select-all">{email}</span>
+                                                    <span class="block text-footnote text-text-muted">{meta}</span>
+                                                </span>
+                                            </label>
+                                            {match state {
+                                                Some(s) => view! { <span class="rounded-full bg-ok-bg px-2.5 py-1 text-footnote font-semibold text-ok-ink">{s}</span> }.into_any(),
+                                                None => view! { <button type="button" class=PILL on:click=move |_| answer(id.clone())>"Create invite"</button> }.into_any(),
+                                            }}
+                                        </div>
+                                        {move || answered.get().filter(|(rid, _)| *rid == id_link).map(|(_, u)| {
+                                            let u2 = u.clone();
+                                            view! {
+                                                <div class="mt-3 rounded-btn bg-raised p-3" role="status">
+                                                    <p class="text-callout font-semibold">"Invite link for this request. Copy it now: it can't be shown again."</p>
+                                                    <p class="mt-1 break-all font-mono text-footnote select-all">{u}</p>
+                                                    <button type="button" class=format!("{PILL} mt-2") on:click=move |_| copy(u2.clone())>
+                                                        {move || if copied.get().is_some_and(|c| answered.get().is_some_and(|(_, a)| a == c)) { "Copied" } else { "Copy link" }}
+                                                    </button>
+                                                </div>
+                                            }
+                                        })}
+                                    </li>
+                                }
+                            }).collect_view()}
+                        </ul>
+                    }.into_any()
+                }
+            }}
+        </section>
 
         <section class="rounded-card bg-surface p-5 shadow-card" aria-labelledby="codes-h">
             <h2 id="codes-h" class="text-title2">"Invite Codes"</h2>

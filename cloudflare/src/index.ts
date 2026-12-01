@@ -15,6 +15,7 @@
 //   GET    /api/files/:id          → the image, to its owner only
 //   POST   /api/claude/(json|text) ← { prompt, tier } → { value } | { text, truncated }
 //   POST   /api/password-reset     ← { token, password }   (signed out: a one-time link from staff)
+//   POST   /api/invite-requests    ← { email, level, news, lang, ref, website, elapsedMs }   (public: an Invite Request)
 //   POST   /api/account/delete     ← { password }  Account Deletion by the Learner (ADR 0008)
 //
 // Settings (D3): the Claude limits are read live from the settings table; in Maintenance Mode,
@@ -34,12 +35,15 @@ import { hiddenLessons } from "./curriculum";
 import { askClaude, ClaudeError, parseTier, type MessagesClient, type Mode } from "./claude";
 import { claudeLimits, currentDisclaimer, maintenance, writeSetting, type SettingsEnv } from "./settings";
 import { APP_PATH } from "./lesson-ids";
+import { purgeOldInviteRequests, submitInviteRequest } from "./invite-requests";
 
 export interface Env extends SettingsEnv {
   FILES: R2Bucket;
   ASSETS: Fetcher;
   /** Worker secret (`wrangler secret put ANTHROPIC_API_KEY`); `.dev.vars` locally. */
   ANTHROPIC_API_KEY?: string;
+  /** "true" once the privacy notice is public (docs/landingPRD.md §5); the landing form follows it. */
+  INVITE_REQUESTS_OPEN?: string;
 }
 
 /** The Owner (an OWNER_EMAILS address, or the localhost dev user) gets the Owner's limit; everyone else the Learner limit. */
@@ -70,6 +74,8 @@ export default {
   async scheduled(_event: ScheduledController, env: Env): Promise<void> {
     const n = await eraseDue(env);
     if (n) console.log(`erased ${n} account(s) after their deletion grace`);
+    const purged = await purgeOldInviteRequests(env.DB);
+    if (purged) console.log(`deleted ${purged} answered invite request(s) older than 12 months`);
     // Shown in Settings → Keys & integrations, so a stalled cron is visible.
     await writeSetting(env.DB, "cron_last_run", { at: Date.now(), erased: n }, null);
   },
@@ -100,6 +106,11 @@ async function route(request: Request, env: Env, url: URL, makeClient: ClientFac
     if (r === "weak") return fail(400, "invalid_argument", "Choose a password of at least 10 characters.");
     if (r === "invalid") return fail(400, "invalid_argument", "This reset link has been used or has expired.");
     return json({ ok: true });
+  }
+
+  if (path[0] === "invite-requests" && path.length === 1 && method === "POST") {
+    const r = await submitInviteRequest(env.DB, await request.json().catch(() => null), request.headers.get("cf-connecting-ip"), env.INVITE_REQUESTS_OPEN === "true");
+    return r.ok ? json({ ok: true }) : fail(r.status, r.status === 404 ? "not_found" : "invalid_argument", r.message);
   }
 
   const who = await identify(request, env);

@@ -10,6 +10,7 @@ Usage: python3 -I scripts/landing.py dist
 """
 import html
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -23,7 +24,7 @@ SECTIONS = ("top", "main", "how", "curriculum", "philosophy", "about", "faq", "i
 
 # Switches the Owner flips (PRD §5, §9): the invite form collects emails only once the privacy notice
 # is public, and the footer links the legal pages only once they're published.
-INVITES_OPEN = False
+INVITES_OPEN = False or os.environ.get("LANDING_INVITES_OPEN") == "1"  # the env var is for local previews only
 LEGAL_PUBLISHED = False
 LEGAL = {"en": {"privacy": "/privacy", "terms": "/terms", "risk": "/risk"},
          "fr": {"privacy": "/fr/confidentialite", "terms": "/fr/conditions", "risk": "/fr/risques"}}

@@ -13,6 +13,14 @@
     set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
   };
 
+  // An app link typed or pasted while this page is open (/#lesson-5) still goes to the app; the head
+  // script handles links that load the page.
+  var sections = ["top", "main", "how", "curriculum", "philosophy", "about", "faq", "invite"];
+  addEventListener("hashchange", function () {
+    var h = location.hash.slice(1);
+    if (h && sections.indexOf(h) < 0) location.replace("/app/#" + h);
+  });
+
   // Language: the page's language is remembered and handed to the app (it reads the same key).
   store.set("gs-lang", lang);
   document.querySelectorAll("[data-lang-to]").forEach(function (a) {

@@ -55,6 +55,7 @@ import {
   writeSetting,
   type SettingsEnv,
 } from "./settings";
+import { answerInviteRequest, deleteInviteRequests, listInviteRequests } from "./invite-requests";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -294,6 +295,21 @@ async function enrollmentRoute(request: Request, env: AuthEnv, staff: Staff, res
     const link = await createInviteLink(env.DB, staff.who.userId, url.origin);
     await audit(env.DB, staff.who, staff.role, { action: "invite_link.create", entity: "invite_link", entityId: link.id, after: { expiresAt: link.expiresAt } });
     return json(link);
+  }
+  // Invite Requests from the landing page (docs/landingPRD.md §5).
+  if (rest[0] === "requests" && rest.length === 1 && method === "GET") return json(await listInviteRequests(env.DB));
+  if (rest[0] === "requests" && rest.length === 3 && rest[2] === "invite" && method === "POST") {
+    const link = await answerInviteRequest(env.DB, rest[1], staff.who.userId, url.origin);
+    if (!link) return fail(404, "invalid_argument", "No such request.");
+    await audit(env.DB, staff.who, staff.role, { action: "invite_request.answer", entity: "invite_request", entityId: rest[1], after: { inviteId: link.id, expiresAt: link.expiresAt } });
+    return json(link);
+  }
+  if (rest[0] === "requests" && rest.length === 1 && method === "DELETE") {
+    const b = await body(request);
+    const ids = Array.isArray(b.ids) ? b.ids.filter((x): x is string => typeof x === "string") : [];
+    const n = await deleteInviteRequests(env.DB, ids);
+    await audit(env.DB, staff.who, staff.role, { action: "invite_request.delete", entity: "invite_request", after: { deleted: n } });
+    return json({ deleted: n });
   }
   if (rest[0] === "links" && rest.length === 2 && method === "DELETE") {
     const r = await env.DB.prepare("DELETE FROM invites WHERE id = ?1 AND used_at IS NULL RETURNING id").bind(rest[1]).first();
