@@ -1,0 +1,8 @@
+# Telosgard: the landing page is public. The app (/app/) and the dashboard (/admin/) send
+# "X-Robots-Tag: noindex", which search engines can only see if they may fetch them, so they
+# aren't blocked here; the API is.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://telosgard.com/sitemap.xml

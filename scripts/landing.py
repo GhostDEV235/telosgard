@@ -8,6 +8,7 @@ Writes dist/index.html, dist/fr/index.html, dist/landing-tokens.css and copies l
 
 Usage: python3 -I scripts/landing.py dist
 """
+import datetime
 import html
 import json
 import os
@@ -76,6 +77,21 @@ HEAD_SCRIPT = (
     "if(h&&s.indexOf(h)<0){location.replace('/app/#'+h);return}"
     "try{var t=localStorage.getItem('gs-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(x){}})();"
 )
+
+
+def structured(t):
+    """Schema.org data for search engines: the organisation and the course (no reviews, no prices)."""
+    org = {"@type": "Organization", "name": "Telosgard Ventures LLC", "url": "https://telosgard.com/", "logo": "https://telosgard.com/favicon.svg"}
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {**org, "@id": "https://telosgard.com/#org"},
+            {"@type": "WebSite", "name": "Telosgard", "url": "https://telosgard.com/", "inLanguage": ["en", "fr"], "publisher": {"@id": "https://telosgard.com/#org"}},
+            {"@type": "Course", "name": t["meta"]["title"], "description": t["meta"]["description"], "url": "https://telosgard.com" + t["path"],
+             "inLanguage": t["lang"], "isAccessibleForFree": True, "educationalLevel": "Beginner",
+             "provider": {"@id": "https://telosgard.com/#org"}},
+        ],
+    }
 
 
 def page(t, data):
@@ -149,7 +165,17 @@ def page(t, data):
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://telosgard.com{t["path"]}">
 <meta property="og:locale" content="{"fr_FR" if fr else "en_US"}">
+<meta property="og:site_name" content="Telosgard">
+<meta property="og:image" content="https://telosgard.com/og-{lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(h["title"] + " " + h["accent"])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(t["meta"]["title"])}">
+<meta name="twitter:description" content="{e(t["meta"]["description"])}">
+<meta name="twitter:image" content="https://telosgard.com/og-{lang}.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{json.dumps(structured(t), ensure_ascii=False)}</script>
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>{HEAD_SCRIPT}</script>
 <link rel="stylesheet" href="/fonts.css">
@@ -277,6 +303,23 @@ def page(t, data):
 """
 
 
+def sitemap():
+    """/ and /fr/ (and the legal pages once published), each with its language twin (hreflang)."""
+    today = datetime.date.today().isoformat()
+    pairs = [("/", "/fr/")]
+    if LEGAL_PUBLISHED:
+        pairs += [(LEGAL["en"][k], LEGAL["fr"][k]) for k in ("privacy", "terms", "risk")]
+    urls = []
+    for en, fr in pairs:
+        alt = (f'<xhtml:link rel="alternate" hreflang="en" href="https://telosgard.com{en}"/>'
+               f'<xhtml:link rel="alternate" hreflang="fr" href="https://telosgard.com{fr}"/>')
+        for loc in (en, fr):
+            urls.append(f"  <url><loc>https://telosgard.com{loc}</loc><lastmod>{today}</lastmod>{alt}</url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(urls) + "\n</urlset>\n")
+
+
 def main():
     data = course()
     for name in ("en", "fr"):
@@ -286,6 +329,7 @@ def main():
         out.write_text(page(t, data), encoding="utf-8")
     (DIST / "landing-tokens.css").write_text(tokens(), encoding="utf-8")
     shutil.copy(ROOT / "crates/ui/style/fonts.css", DIST / "fonts.css")
+    (DIST / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     for f in (ROOT / "landing/site").iterdir():
         shutil.copy(f, DIST / f.name)
     print(f"Built the landing page: {DIST / 'index.html'} and {DIST / 'fr/index.html'}.")

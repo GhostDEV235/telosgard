@@ -358,6 +358,11 @@ Seven steps, each its own commit and deploy, in this order so nothing visible br
 - **Exit:** a request made on the live page appears in the dashboard and turns into a working Invite Link
 - Done *(2026-11-30, local)*: `src/invite-requests.ts`, migration 0008 (requests, plus an hourly counter keyed by the SHA-256 of the IP, rows deleted after the hour). Closed on the server until `INVITE_REQUESTS_OPEN = "true"` in `wrangler.toml` (and `INVITES_OPEN` in `scripts/landing.py`; `LANDING_INVITES_OPEN=1` builds a local preview with the form on). The daily cron deletes answered requests after 12 months. 7 Worker tests (45 in all). Checked end to end locally: a Visitor's request with `?ref=youtube` stored without any IP, shown in the dashboard with its summary, answered with a `/app/#join-…` link, then deleted; axe clean. Also: the landing page now forwards an app hash typed while it's open
 
+**Search and sharing** *(2026-11-30)*
+- [x] `robots.txt` (only `/api/` blocked; the app and dashboard send `X-Robots-Tag: noindex`, which crawlers must be allowed to fetch to see), `sitemap.xml` with hreflang pairs (generated; legal pages join once published), schema.org Organization / WebSite / Course data
+- [x] Social preview images `og-en.png` / `og-fr.png` (1200 × 630), rendered from the hero text by `scripts/og-image.py` with headless Chrome and committed; `og:image` and `twitter:card` tags per language. Re-run the script when the hero text changes
+- [ ] ⓞ Google Search Console (Domain property, verified through Cloudflare), submit `sitemap.xml`, request indexing of `/` and `/fr/`; Bing Webmaster Tools (import from Google); Cloudflare Crawler Hints on; a Cloudflare Redirect Rule from www to the root domain (301)
+
 **Step 6: Legal pages**
 - [ ] Render `docs/legal/*.md` to `/privacy`, `/terms`, `/risk` and the French addresses with the landing template — **only after counsel's review and the Owner's approval** (REVIEW.md placeholders filled)
 - [ ] Sign-up screen: "By creating an account you agree to the Terms and the Privacy notice", with the accepted version stored like the disclaimer's

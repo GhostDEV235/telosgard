@@ -43,6 +43,12 @@ policy = "; ".join([
     "  Referrer-Policy: strict-origin-when-cross-origin\n"
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
     "\n"
+    "/app/*\n"
+    "  X-Robots-Tag: noindex\n"
+    "\n"
+    "/admin/*\n"
+    "  X-Robots-Tag: noindex, nofollow\n"
+    "\n"
     "/fonts/*\n"
     "  Cache-Control: public, max-age=31536000, immutable\n",
     encoding="utf-8",
