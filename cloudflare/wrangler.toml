@@ -10,6 +10,11 @@ routes = [
   { pattern = "www.telosgard.com", custom_domain = true },
 ]
 
+# Local development keeps requests addressed to localhost (otherwise wrangler dev uses the first
+# route's host, telosgard.com, and the localhost-only DEV_USER sign-in never applies).
+[dev]
+host = "localhost"
+
 [assets]
 directory = "../dist"
 binding = "ASSETS"

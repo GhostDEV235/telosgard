@@ -319,11 +319,12 @@ Stage numbers above refer to the stage, not the lesson number; from Phase 9 ever
 Seven steps, each its own commit and deploy, in this order so nothing visible breaks between them. Steps 1–3 change the app; 4–6 add the landing page; 7 is launch.
 
 **Step 1: Fonts and a Content Security Policy for the whole site**
-- [ ] Self-host Newsreader and Plus Jakarta Sans (woff2, the weights in use) for the app and the dashboard; remove Google Fonts (privacy, REVIEW.md)
-- [ ] `_headers` in `dist/`: `Content-Security-Policy` with `default-src 'self'`, scripts and styles from `'self'` only (plus `'wasm-unsafe-eval'` for the Leptos bundles), `img-src 'self' data: blob:`, `connect-src 'self'`, `frame-ancestors 'none'`; plus `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`
-- [ ] Trunk's inline start-up `<script type="module">` and the app's inline `style` attributes: allow them by hash (scripts) and `style-src 'self' 'unsafe-inline'` (styles only), or move the start-up script to a file; never `'unsafe-inline'` for scripts
-- [ ] Check: the app and dashboard run with no CSP errors in the console (every screen, both languages); axe unchanged
+- [x] Self-host Newsreader and Plus Jakarta Sans (woff2, the weights in use) for the app and the dashboard; remove Google Fonts (privacy, REVIEW.md)
+- [x] `_headers` in `dist/`: `Content-Security-Policy` with `default-src 'self'`, scripts and styles from `'self'` only (plus `'wasm-unsafe-eval'` for the Leptos bundles), `img-src 'self' data: blob:`, `connect-src 'self'`, `frame-ancestors 'none'`; plus `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`
+- [x] Trunk's inline start-up `<script type="module">` and the app's inline `style` attributes: allow them by hash (scripts) and `style-src 'self' 'unsafe-inline'` (styles only), or move the start-up script to a file; never `'unsafe-inline'` for scripts
+- [x] Check: the app and dashboard run with no CSP errors in the console (every screen, both languages); axe unchanged
 - **Exit:** no request leaves telosgard.com except the API and links the Learner clicks
+- Done *(2026-11-30, local)*: fonts from `@fontsource-variable` 5.3.0 (Latin + Latin Extended, 8 files) in `crates/ui/style/fonts.css`, copied to `/fonts/` by `scripts/build.sh`; `scripts/csp.py` writes `dist/_headers` with the inline scripts allowed by SHA-256 hash (no `'unsafe-inline'` for scripts). Checked under the policy: 10 app screens and 6 dashboard screens, no violations, no console errors; Newsreader and Plus Jakarta Sans load from `/fonts/`. Found on the way: since the custom domains, `wrangler dev` addressed requests to telosgard.com, so the localhost-only dev sign-in stopped applying; `[dev] host = "localhost"` fixes it. Note: axe can no longer be injected from a CDN under the policy; future scans load it from a local copy
 
 **Step 2: Move the app to `/app/`**
 - [ ] `crates/app/Trunk.toml`: `public_url = "/app/"`; `scripts/build.sh` copies the app to `dist/app/`
