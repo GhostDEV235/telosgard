@@ -157,7 +157,7 @@ pub fn Enrollment() -> impl IntoView {
                                     else if c.expires_at <= now { ("Expired", "bg-raised text-text") }
                                     else if c.uses >= c.max_uses { ("Used up", "bg-warn-bg text-warn-ink") }
                                     else { ("Active", "bg-ok-bg text-ok-ink") };
-                                let share = format!("{}/#join-{}", origin(), c.code);
+                                let share = format!("{}{}#join-{}", origin(), crate::APP, c.code);
                                 let share2 = share.clone();
                                 let revoked = c.revoked_at.is_some();
                                 let id = c.id.clone();
@@ -173,7 +173,7 @@ pub fn Enrollment() -> impl IntoView {
                                         </div>
                                         <div class="flex flex-wrap gap-2">
                                             <button type="button" class=PILL_GHOST on:click=move |_| copy(share2.clone())>
-                                                {let s = format!("{}/#join-{}", origin(), c.code); move || if copied.get().as_deref() == Some(s.as_str()) { "Copied" } else { "Copy link" }}
+                                                {let s = format!("{}{}#join-{}", origin(), crate::APP, c.code); move || if copied.get().as_deref() == Some(s.as_str()) { "Copied" } else { "Copy link" }}
                                             </button>
                                             <button type="button" class=PILL_GHOST on:click=move |_| toggle_code(id.clone(), !revoked)>{if revoked { "Restore" } else { "Revoke" }}</button>
                                         </div>

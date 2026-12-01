@@ -79,7 +79,7 @@ pub fn SignIn(note: Option<String>) -> impl IntoView {
                     </button>
                 </form>
                 {error_line(err)}
-                <p class="mt-5 text-center text-footnote"><a class="underline underline-offset-4" href="/">"Go to the course"</a></p>
+                <p class="mt-5 text-center text-footnote"><a class="underline underline-offset-4" href=crate::APP>"Go to the course"</a></p>
             </Card>
         </Centered>
     }
@@ -105,7 +105,7 @@ pub fn Verify(to_course: bool) -> impl IntoView {
             if !r.ok() {
                 err.set(Some(if r.status == 401 { "That code didn't work. Codes change every 30 seconds; try the current one.".into() } else { r.message() }));
             } else if to_course {
-                let _ = window().location().assign("/");
+                let _ = window().location().assign(crate::APP);
             } else {
                 let _ = window().location().set_hash("overview");
                 gate.refresh();
@@ -299,7 +299,7 @@ pub fn NotStaff() -> impl IntoView {
         <Centered>
             <Card title="No dashboard access" lead="This account is a Learner account. The dashboard is for the Owner, Instructors and Support.">
                 <div class="flex flex-wrap gap-3">
-                    <a href="/" class=PILL>"Go to the course"</a>
+                    <a href=crate::APP class=PILL>"Go to the course"</a>
                     <button type="button" class=PILL_GHOST on:click=sign_out>"Sign in as someone else"</button>
                 </div>
             </Card>

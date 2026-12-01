@@ -33,6 +33,7 @@ import { audit } from "./audit";
 import { hiddenLessons } from "./curriculum";
 import { askClaude, ClaudeError, parseTier, type MessagesClient, type Mode } from "./claude";
 import { claudeLimits, currentDisclaimer, maintenance, writeSetting, type SettingsEnv } from "./settings";
+import { APP_PATH } from "./lesson-ids";
 
 export interface Env extends SettingsEnv {
   FILES: R2Bucket;
@@ -262,7 +263,7 @@ async function invites(request: Request, env: Env, who: Identity, rest: string[]
     await env.DB.prepare("INSERT INTO invites (id, token_hash, created_by, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)")
       .bind(id, await sha256(token), who.userId, now, expiresAt)
       .run();
-    return json({ id, url: `${url.origin}/#join-${token}`, expiresAt });
+    return json({ id, url: `${url.origin}${APP_PATH}#join-${token}`, expiresAt });
   }
   if (rest.length === 0 && request.method === "GET") {
     const { results } = await env.DB.prepare("SELECT id, created_at, expires_at, used_at FROM invites WHERE created_by = ?1 ORDER BY created_at DESC LIMIT 50")

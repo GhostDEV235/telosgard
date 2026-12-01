@@ -65,6 +65,7 @@ describe("Learners and Enrollment (D1)", () => {
     // A one-time reset link sets a new password, signs out everywhere, and can't be reused.
     const link = await call("POST", `/api/admin/learners/${ada.id}/reset-link`, undefined, { cookie: o });
     const token = String(link.data.url).split("#reset-")[1];
+    expect(String(link.data.url)).toMatch(/\/app\/#reset-/); // the app lives at /app/ (ADR 0009)
     expect(JSON.stringify((await call("GET", "/api/admin/audit", undefined, { cookie: o })).data)).not.toContain(token);
     expect((await call("POST", "/api/password-reset", { token, password: "short" })).status).toBe(400);
     expect((await call("POST", "/api/password-reset", { token, password: "a brand new password" })).status).toBe(200);

@@ -2,6 +2,7 @@
 // one in the x-telosgard-invite header; links are long random tokens, codes are short words.
 
 import { sha256 } from "./auth-util";
+import { APP_PATH } from "./lesson-ids";
 
 export const INVITE_DAYS = 7;
 const DAY = 24 * 3600 * 1000;
@@ -33,7 +34,7 @@ export async function createInviteLink(db: D1Database, createdBy: string, origin
   const id = crypto.randomUUID();
   const expiresAt = now + INVITE_DAYS * DAY;
   await db.prepare("INSERT INTO invites (id, token_hash, created_by, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)").bind(id, await sha256(token), createdBy, now, expiresAt).run();
-  return { id, url: `${origin}/#join-${token}`, expiresAt };
+  return { id, url: `${origin}${APP_PATH}#join-${token}`, expiresAt };
 }
 
 export type Invite = { kind: "link"; id: string } | { kind: "code"; id: string };

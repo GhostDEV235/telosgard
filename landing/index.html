@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telosgard</title>
+<meta name="robots" content="noindex">
+<!-- Temporary (landing Step 2): forwards everything, including old /#join-… and /#lesson-… links,
+     to the app at /app/. Replaced by the landing page in Step 4, which keeps the hash forwarding. -->
+<script>location.replace("/app/" + location.hash);</script>
+</head>
+<body>
+<p><a href="/app/">Open Telosgard</a></p>
+</body>
+</html>

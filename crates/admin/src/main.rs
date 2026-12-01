@@ -2,6 +2,9 @@
 //! download it. Staff sign in with two-factor; every screen calls the Worker's /api/admin routes,
 //! which enforce the permissions this UI only reflects. English only for now.
 
+/// Where the app lives (ADR 0009): the landing page owns "/", the app is served under /app/.
+pub const APP: &str = "/app/";
+
 mod api;
 mod auth;
 mod curriculum;

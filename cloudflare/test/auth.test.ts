@@ -50,6 +50,7 @@ describe("accounts (Better Auth, invite-only)", () => {
     const inv = await call("POST", "/api/invites", undefined, { cookie: owner });
     expect(inv.status).toBe(200);
     const token = String(inv.data.url).split("#join-")[1];
+    expect(String(inv.data.url)).toMatch(/^https?:\/\/[^/]+\/app\/#join-/); // the app lives at /app/ (ADR 0009)
     expect(token.length).toBeGreaterThan(20);
 
     const tester = await signUp("tester@example.com", token);

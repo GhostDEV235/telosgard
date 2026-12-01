@@ -224,7 +224,7 @@ fn LessonPanel(id: u8, me: Me, on_change: Callback<()>) -> impl IntoView {
                     <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
                 </button>
             </div>
-            <p class="mt-2"><a class="text-callout underline underline-offset-4" href=format!("/#{}", doc_id(id)) target="_blank" rel="noopener">"Preview it in the course ↗"</a></p>
+            <p class="mt-2"><a class="text-callout underline underline-offset-4" href=format!("{}#{}", crate::APP, doc_id(id)) target="_blank" rel="noopener">"Preview it in the course ↗"</a></p>
             {move || note.get().map(|(ok, t)| view! {
                 <p role=if ok { "status" } else { "alert" } class=format!("mt-3 rounded-btn px-3 py-2 text-callout {}", if ok { "bg-ok-bg text-ok-ink" } else { "bg-bad-bg text-bad-ink" })>{t}</p>
             })}

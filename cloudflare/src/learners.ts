@@ -4,6 +4,7 @@
 import { makeAuth, ownerEmails, sha256, type AuthEnv } from "./auth";
 import { totpAt } from "./auth-util";
 import { symmetricDecrypt } from "better-auth/crypto";
+import { APP_PATH } from "./lesson-ids";
 
 const DAY = 24 * 3600 * 1000;
 export const DELETE_GRACE_MS = 7 * DAY;
@@ -177,7 +178,7 @@ export async function createResetLink(env: AuthEnv, origin: string, userId: stri
   await env.DB.prepare("INSERT INTO password_resets (id, token_hash, user_id, created_by, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
     .bind(id, await sha256(token), userId, createdBy, now, now + RESET_LINK_MS)
     .run();
-  return { id, url: `${origin}/#reset-${token}`, expiresAt: now + RESET_LINK_MS };
+  return { id, url: `${origin}${APP_PATH}#reset-${token}`, expiresAt: now + RESET_LINK_MS };
 }
 
 /** Spends a reset link: sets the new password and signs the account out everywhere. */

@@ -9,3 +9,6 @@ export function lessonDocFromNumber(n: number): string | null {
   if (n < 100) return `lesson-${String(n).padStart(2, "0")}`;
   return null;
 }
+
+/** Where the app lives (ADR 0009): the landing page owns "/", the app is served under /app/. */
+export const APP_PATH = "/app/";

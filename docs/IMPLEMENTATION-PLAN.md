@@ -327,11 +327,12 @@ Seven steps, each its own commit and deploy, in this order so nothing visible br
 - Done *(2026-11-30, local)*: fonts from `@fontsource-variable` 5.3.0 (Latin + Latin Extended, 8 files) in `crates/ui/style/fonts.css`, copied to `/fonts/` by `scripts/build.sh`; `scripts/csp.py` writes `dist/_headers` with the inline scripts allowed by SHA-256 hash (no `'unsafe-inline'` for scripts). Checked under the policy: 10 app screens and 6 dashboard screens, no violations, no console errors; Newsreader and Plus Jakarta Sans load from `/fonts/`. Found on the way: since the custom domains, `wrangler dev` addressed requests to telosgard.com, so the localhost-only dev sign-in stopped applying; `[dev] host = "localhost"` fixes it. Note: axe can no longer be injected from a CDN under the policy; future scans load it from a local copy
 
 **Step 2: Move the app to `/app/`**
-- [ ] `crates/app/Trunk.toml`: `public_url = "/app/"`; `scripts/build.sh` copies the app to `dist/app/`
-- [ ] Every absolute path in the app and Worker that assumes `/` (assets, invite and reset links built from `url.origin`, the dashboard's "Preview it in the course" link, `/#lesson-…` links) points at `/app/`
-- [ ] Temporary `dist/index.html` that forwards `/#…` to `/app/#…` (replaced by the landing page in Step 4)
-- [ ] Tests: invite link, reset link and dashboard preview link all open `/app/#…`; an old `/#join-…` link still works
+- [x] `crates/app/Trunk.toml`: `public_url = "/app/"`; `scripts/build.sh` copies the app to `dist/app/`
+- [x] Every absolute path in the app and Worker that assumes `/` (assets, invite and reset links built from `url.origin`, the dashboard's "Preview it in the course" link, `/#lesson-…` links) points at `/app/`
+- [x] Temporary `dist/index.html` that forwards `/#…` to `/app/#…` (replaced by the landing page in Step 4)
+- [x] Tests: invite link, reset link and dashboard preview link all open `/app/#…`; an old `/#join-…` link still works
 - **Exit:** the app works at `/app/`, every old link still lands in it
+- Done *(2026-11-30, local)*: `APP_PATH` in the Worker (`lesson-ids.ts`) and `APP` in the dashboard (`main.rs`) are the one place the address lives; invite, reset and invite-code links, "Go to the course" and "Preview it in the course" use it; the app itself only navigates by `#` routes, so it needed no change. `landing/index.html` (temporary) forwards `/` and any `/#…` to `/app/#…`. Tests assert the new link shape. Checked locally: `/#lesson-12`, `/#join-…` and `/` land in the app signed in; 6 app screens and the dashboard's links work; no CSP violations
 
 **Step 3: App touch-ups for the public**
 - [ ] Rename the "Appearance" panel to **Settings / Réglages** with a gear icon (sidebar button, aria-label, sheet title)

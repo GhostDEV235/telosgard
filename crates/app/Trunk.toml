@@ -1,6 +1,8 @@
 [build]
 target = "index.html"
 dist = "dist"
+# Served under /app/ (ADR 0009); the landing page owns "/".
+public_url = "/app/"
 
 # Tailwind v4 compiles style/tailwind.css (scanning src/**/*.rs) before Trunk inlines the result.
 [[hooks]]

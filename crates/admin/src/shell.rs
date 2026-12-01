@@ -228,7 +228,7 @@ pub fn Account(me: Me) -> impl IntoView {
             </div>
             <Segmented label="Theme" value=theme options=vec![(ThemeChoice::System, "System"), (ThemeChoice::Dark, "Dark"), (ThemeChoice::Light, "Light")] />
             <div class="flex flex-wrap gap-x-4 px-2">
-                <a href="/" class="press min-h-11 content-center text-callout underline underline-offset-4">"Open the course"</a>
+                <a href=crate::APP class="press min-h-11 content-center text-callout underline underline-offset-4">"Open the course"</a>
                 <button type="button" class="press min-h-11 text-callout underline underline-offset-4" on:click=sign_out>"Sign out"</button>
             </div>
         </div>
