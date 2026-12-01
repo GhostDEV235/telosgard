@@ -341,13 +341,14 @@ Seven steps, each its own commit and deploy, in this order so nothing visible br
 - Done *(2026-11-30, local)*: button, aria-label and sheet title read Settings / Réglages with a gear icon (sidebar and the phone header); internal names follow (`SettingsOpen`, `SettingsSheet`). Stage 5 now reads "the core skill the rest of the course builds on" / « sur laquelle s’appuie la suite du cours ». axe clean with the sheet open, English and French
 
 **Step 4: The landing page, static**
-- [ ] `landing/` source: one HTML template, `landing.css` built on the app's colour tokens (shared token file, both themes), and `landing.en.toml` / `landing.fr.toml` holding all text
-- [ ] A small build script renders `dist/index.html` and `dist/fr/index.html` from the template and text files, pulling stage names, lesson counts and Advanced "coming" states from `telosgard-content` / the catalogue (LP-07); run from `scripts/build.sh`
-- [ ] Sections per PRD §4: top bar with mobile sheet (LP-06), hero with the Lesson 33 exercise (LP-01), How it works with the lot-size toggle (LP-02), Curriculum, Philosophy, About, FAQ, invite card, footer with the risk notice
-- [ ] Hash forwarding before first render (LP-05); first-visit French offer; `hreflang`, title, description and Open Graph image per language
-- [ ] Signed-in check via `/api/me` → "Resume lesson" (LP-10)
-- [ ] Logos from `~/Documents/Telosgard/logos` copied into `landing/assets/`
+- [x] `landing/` source: one HTML template, `landing.css` built on the app's colour tokens (shared token file, both themes), and `landing.en.toml` / `landing.fr.toml` holding all text
+- [x] A small build script renders `dist/index.html` and `dist/fr/index.html` from the template and text files, pulling stage names, lesson counts and Advanced "coming" states from `telosgard-content` / the catalogue (LP-07); run from `scripts/build.sh`
+- [x] Sections per PRD §4: top bar with mobile sheet (LP-06), hero with the Lesson 33 exercise (LP-01), How it works with the lot-size toggle (LP-02), Curriculum, Philosophy, About, FAQ, invite card, footer with the risk notice
+- [x] Hash forwarding before first render (LP-05); first-visit French offer; `hreflang`, title, description and Open Graph image per language
+- [x] Signed-in check via `/api/me` → "Resume lesson" (LP-10)
+- [x] Logos from `~/Documents/Telosgard/logos`: the mark drawn inline in the page's colours (the files are black on white, unreadable in dark mode) with the wordmark set in Newsreader; the favicon copied as is
 - **Exit:** axe clean, both themes, both languages, 390 and 1280 px, no horizontal scroll (LP-09); Lighthouse performance ≥ 95 on mobile
+- Done *(2026-11-30, local)*: `scripts/landing.py` builds `/` and `/fr/` from `landing/en.toml` / `fr.toml`, counts lessons per stage from `crates/content`, takes the Advanced titles from the catalogue and copies the colour tokens out of `base.css`. Switches `INVITES_OPEN` and `LEGAL_PUBLISHED` (both off): until the privacy notice is public the invite section says requests open soon and points to Sign in, and the footer says legal pages are coming. Checked: hero exercise and its four explanations, lot toggle (pointer and arrow keys), stage counts 12/3/5/3/5/3/5/4, A7–A10 "coming", app hashes forwarded and section hashes kept, mobile sheet (focus in, Tab wraps, Escape closes and returns focus), axe 0 at 1512 px and 390 px in both themes and both languages, no overflow, no CSP violations. Not yet measured: Lighthouse. Found and fixed on the way: switching language in Settings and then pressing Escape panicked the app (window key listeners in `Sheet` and the big-moment overlay outlived a rebuilt screen); they're now removed on cleanup
 
 **Step 5: Invite Requests**
 - [ ] Migration `0008_invite_requests.sql`: email (unique, lower-cased), level, news opt-in, lang, ref, created_at, answered_at, invite_id

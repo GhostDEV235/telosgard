@@ -1,0 +1,170 @@
+# Landing page text, English (docs/landingPRD.md). Lesson counts, Advanced titles and which lessons
+# are written come from crates/content at build time; everything a Visitor reads is here.
+lang = "en"
+path = "/"
+other_lang_path = "/fr/"
+other_lang_label = "Français"
+
+[meta]
+title = "Telosgard: learn to trade gold, risk first"
+description = "A self-paced course that teaches complete beginners how gold (XAUUSD) trading works, a few calm minutes at a time. Education only, not financial advice."
+
+[nav]
+how = "How it works"
+curriculum = "Curriculum"
+about = "About"
+faq = "FAQ"
+sign_in = "Sign in"
+request = "Request an invite"
+resume = "Resume lesson"
+menu = "Menu"
+close = "Close"
+skip = "Skip to content"
+
+[offer]
+text = "Ce site existe aussi en français."
+link = "Voir en français"
+dismiss = "Stay in English"
+
+[hero]
+eyebrow = "Gold (XAUUSD) · for complete beginners"
+title = "Learn to trade gold."
+accent = "A few calm minutes at a time."
+lead = "Short lessons, real exercises and a written plan, checked by whether you can explain it back. Risk first, no signals, no hype."
+primary = "Request an invite"
+secondary = "See the curriculum"
+card1_big = "40 core lessons"
+card1_small = "2–5 minutes each"
+card2_big = "Explain it back"
+card2_small = "Graded on understanding, not memory"
+
+[quiz]
+eyebrow = "Lesson 33 · Position sizing"
+question = "$5,000 account, 1% risk, an $8 stop. How many lots?"
+options = ["0.06", "0.07", "0.12", "0.60"]
+answer = 0
+why = [
+  "Right. 1% of $5,000 is $50. $50 ÷ $8 = 6.25 oz, rounded down to 6 oz: 0.06 lots, risking $48.",
+  "Too big: 7 oz × $8 = $56, more than your $50. Always round down.",
+  "That's 2% risk: 12 oz × $8 = $96. The plan says 1%.",
+  "A decimal slip: 0.60 lots is 60 oz, risking $480, nearly 10% of the account.",
+]
+right = "Correct"
+wrong = "Not quite"
+retry = "Try another answer"
+note = "A real question from the course. 0.01 lot = 1 oz of gold."
+
+[how]
+eyebrow = "How it works"
+title = "One idea at a time,"
+accent = "checked before you move on."
+steps = [
+  ["One idea at a time", "Each lesson is a handful of short steps with an example and an interactive tool. Most take two to five minutes."],
+  ["Check you understood", "A quick quiz, then you explain the idea in your own words. Professor Aurel, the course's AI tutor, grades understanding, not wording."],
+  ["Review and practise", "Earlier questions come back when you're likely to forget them. Drills, a trading plan and a demo journal turn knowledge into habit."],
+]
+lots_title = "How big is a lot?"
+lots_lead = "Gold is quoted in US dollars per ounce. Pick a size:"
+lots_oz = "Ounces of gold"
+lots_move = "Each $1 move"
+lots_stop = "An $8 stop risks"
+lots_note = "The same maths as Lesson 8. Most beginners should stay small for a long time."
+
+[curriculum]
+eyebrow = "Curriculum"
+title = "Eight stages,"
+accent = "then a gate."
+lead = "The core course takes you from what trading is to your first demo trade. Lessons unlock in order."
+lessons = "lessons"
+stages = [
+  ["Foundations", "What trading is, how gold is quoted, what a trade really costs, and your demo account."],
+  ["Sessions & Timing", "When gold moves, when it sleeps, and the hours a beginner should avoid, in your own time zone."],
+  ["What Moves Gold", "The dollar, real yields, the big US news days and fear: the forces behind gold's biggest moves."],
+  ["Reading the Chart", "Candles, timeframes, and a five-step way to read any gold chart before you look for a trade."],
+  ["Price Action", "Zones, structure and confirmation candles: the core skill the rest of the course builds on."],
+  ["Fibonacci & Confluence", "Where pullbacks tend to pause, and why a level counts more when several reasons line up."],
+  ["Risk & Psychology", "Stops, sizing, reward-to-risk, a daily loss limit, and the difference between a bad trade and a losing one."],
+  ["Plan & Practise", "The classic setup end to end, your daily routine, your written plan, and your first demo trade."],
+]
+stage = "Stage"
+gate_eyebrow = "The gate"
+gate_title = "Live Readiness"
+gate_text = "No real money until you've logged 50 demo trades over at least 8 weeks, with at least 90% of them following your own written plan. Discipline first, measured."
+live_title = "Live Track"
+live_text = "Reviewing your journal, avoiding scams, starting small with real money, and when to size up."
+advanced_title = "Advanced Track"
+advanced_text = "More strategies, all built on the same risk rules."
+locked = "Unlocks with Live Readiness"
+coming = "coming"
+
+[philosophy]
+quote = "Discipline first. Results, if they come, follow."
+columns = [
+  ["No signals", "You learn to read the chart yourself. Telosgard never tells you what to buy or sell."],
+  ["Risk first", "Every lesson sets the stop before the target, and 1% per trade is the ceiling."],
+  ["Measured progress", "You pass a lesson by explaining it back, and you go live only when your record says you're ready."],
+]
+
+[about]
+eyebrow = "About"
+title = "Built to teach,"
+accent = "not to sell."
+text = [
+  "Most trading education sells signals, screenshots of profits and certainty. Telosgard was built to do the opposite: teach how the market works and how to manage risk, slowly enough that it sticks.",
+  "Every fact in a lesson is checked against a primary source, such as CME Group, the CFTC, the FCA, ESMA or the Federal Reserve, and each lesson lists its sources. Telosgard sells nothing else and works with no broker.",
+]
+company = "Telosgard is operated by Telosgard Ventures LLC."
+founder_name = ""
+founder_line = ""
+
+[faq]
+eyebrow = "FAQ"
+title = "Questions,"
+accent = "answered plainly."
+items = [
+  ["Do I need any experience?", "No. The course starts from what trading is and assumes nothing. If you already trade, the early lessons go quickly."],
+  ["Is this financial advice?", "No. Telosgard is education only. It never tells you what to buy or sell, and nothing in it is a recommendation."],
+  ["Do you recommend a broker?", "No, and we have no relationship with any broker. Lesson 42 shows you how to check that a broker is licensed by your own regulator."],
+  ["What does it cost?", "Nothing, for now. If paid plans ever arrive, you'll see the price first and nothing will be charged without your agreement."],
+  ["How long does it take?", "It's self-paced. Lessons take two to five minutes. Reaching Live Readiness takes at least 8 weeks of demo trading, on purpose."],
+  ["Do I need money to start?", "No. You practise on a free demo account with pretend money for the whole core course."],
+  ["Which platform does it use?", "Examples use MetaTrader 5 (MT5), a free platform most CFD brokers offer, with a demo account."],
+  ["Who is Professor Aurel?", "The course's AI tutor. It grades your explanations and answers questions about a lesson step. What you write is sent to our AI provider to produce the reply; the privacy notice explains how it's handled."],
+  ["Is it available in French?", "Yes. The whole course, quizzes and tutor work in French as well as English."],
+  ["Can I trade CFDs where I live?", "It depends on your country. Retail CFD trading isn't offered by regulated brokers in the United States, for example. Anyone can learn from the course; check your own country's rules before trading."],
+]
+
+[invite]
+eyebrow = "Join"
+title = "Request an invite."
+lead = "Telosgard is invite-only for now. Leave your email and we'll send you a personal invite."
+email = "Email"
+email_ph = "you@example.com"
+level = "Your experience"
+levels = [["new", "New to trading"], ["demo", "Some demo trading"], ["live", "Trading live"]]
+news = "Send me occasional product news (optional)"
+submit = "Request an invite"
+sending = "Sending…"
+privacy_line = "We use your email only to send your invite."
+privacy_link = "Privacy notice"
+risk_line = "Most retail CFD accounts lose money (74–89% in the EU regulator's analysis)."
+done_title = "Request received."
+done_text = "We'll email your invite."
+error = "That didn't go through. Check your connection and try again."
+invalid = "Please enter a valid email address."
+closed_title = "Invite requests open soon."
+closed_text = "Already have an invite or an account?"
+closed_link = "Sign in"
+
+[footer]
+product = "Product"
+company = "Company"
+legal = "Legal"
+contact = "Contact"
+privacy = "Privacy notice"
+terms = "Terms of use"
+risk = "Risk disclosure"
+legal_soon = "Legal pages coming soon."
+notice = "Education, not financial advice. Trading CFDs carries a high risk of losing money."
+copyright = "© Telosgard Ventures LLC."
+email = "hello@telosgard.com"

@@ -14,7 +14,8 @@ MODE="--release"
 rm -rf dist
 mkdir -p dist/app
 cp -R crates/app/dist/. dist/app/
-cp -R landing/. dist/
+# The landing page at / and /fr/ (docs/landingPRD.md), built from landing/*.toml.
+python3 -I scripts/landing.py dist
 mkdir -p dist/admin
 cp -R crates/admin/dist/. dist/admin/
 # Self-hosted fonts shared by the app, the dashboard and the landing page (crates/ui/style/fonts.css).

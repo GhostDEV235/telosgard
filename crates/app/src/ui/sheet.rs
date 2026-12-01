@@ -12,11 +12,14 @@ pub fn Sheet(
     dismissible: bool,
     children: ChildrenFn,
 ) -> impl IntoView {
-    let _ = window_event_listener(leptos::ev::keydown, move |e| {
-        if dismissible && e.key() == "Escape" && open.get_untracked() {
+    // Removed when the sheet goes away: a language switch rebuilds the screen, and a listener left
+    // behind would touch disposed signals on the next Escape (a panic).
+    let esc = window_event_listener(leptos::ev::keydown, move |e| {
+        if dismissible && e.key() == "Escape" && open.try_get_untracked() == Some(true) {
             open.set(false);
         }
     });
+    on_cleanup(move || esc.remove());
     // Move keyboard focus into the sheet when it opens (first field, else the first button).
     Effect::new(move |_| {
         if open.get() {

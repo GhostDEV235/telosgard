@@ -1,0 +1,169 @@
+# Texte de la page d’accueil, français (docs/landingPRD.md). Mêmes clés que en.toml.
+lang = "fr"
+path = "/fr/"
+other_lang_path = "/"
+other_lang_label = "English"
+
+[meta]
+title = "Telosgard : apprendre à trader l’or, le risque d’abord"
+description = "Une formation à ton rythme qui explique aux grands débutants comment fonctionne le trading de l’or (XAUUSD), quelques minutes au calme à la fois. Formation uniquement, pas de conseil financier."
+
+[nav]
+how = "Comment ça marche"
+curriculum = "Programme"
+about = "À propos"
+faq = "FAQ"
+sign_in = "Se connecter"
+request = "Demander une invitation"
+resume = "Reprendre la leçon"
+menu = "Menu"
+close = "Fermer"
+skip = "Aller au contenu"
+
+[offer]
+text = "This site is also available in English."
+link = "View in English"
+dismiss = "Rester en français"
+
+[hero]
+eyebrow = "Or (XAUUSD) · pour grands débutants"
+title = "Apprends à trader l’or."
+accent = "Quelques minutes au calme à la fois."
+lead = "Des leçons courtes, de vrais exercices et un plan écrit, validés quand tu sais les réexpliquer. Le risque d’abord, sans signaux ni promesses."
+primary = "Demander une invitation"
+secondary = "Voir le programme"
+card1_big = "40 leçons principales"
+card1_small = "2 à 5 minutes chacune"
+card2_big = "Explique-le"
+card2_small = "Évalué sur la compréhension, pas la mémoire"
+
+[quiz]
+eyebrow = "Leçon 33 · Taille de position"
+question = "Compte de 5 000 $, risque de 1 %, stop à 8 $. Combien de lots ?"
+options = ["0,06", "0,07", "0,12", "0,60"]
+answer = 0
+why = [
+  "Exact. 1 % de 5 000 $, c’est 50 $. 50 $ ÷ 8 $ = 6,25 oz, arrondi à l’inférieur à 6 oz : 0,06 lot, pour 48 $ de risque.",
+  "Trop gros : 7 oz × 8 $ = 56 $, plus que tes 50 $. On arrondit toujours à l’inférieur.",
+  "C’est un risque de 2 % : 12 oz × 8 $ = 96 $. Le plan dit 1 %.",
+  "Une erreur de virgule : 0,60 lot, c’est 60 oz, soit 480 $ de risque, près de 10 % du compte.",
+]
+right = "Correct"
+wrong = "Pas tout à fait"
+retry = "Essayer une autre réponse"
+note = "Une vraie question du cours. 0,01 lot = 1 oz d’or."
+
+[how]
+eyebrow = "Comment ça marche"
+title = "Une idée à la fois,"
+accent = "vérifiée avant d’avancer."
+steps = [
+  ["Une idée à la fois", "Chaque leçon tient en quelques parties courtes, avec un exemple et un outil interactif. La plupart prennent deux à cinq minutes."],
+  ["Vérifier que tu as compris", "Un petit quiz, puis tu expliques l’idée avec tes mots. Le Professeur Aurel, le tuteur IA du cours, évalue la compréhension, pas la formulation."],
+  ["Réviser et s’entraîner", "Les anciennes questions reviennent quand tu risques de les oublier. Exercices, plan de trading et journal démo transforment le savoir en habitude."],
+]
+lots_title = "Combien pèse un lot ?"
+lots_lead = "L’or est coté en dollars par once. Choisis une taille :"
+lots_oz = "Onces d’or"
+lots_move = "Chaque mouvement de 1 $"
+lots_stop = "Un stop à 8 $ risque"
+lots_note = "Le même calcul qu’à la leçon 8. La plupart des débutants devraient rester petits longtemps."
+
+[curriculum]
+eyebrow = "Programme"
+title = "Huit étapes,"
+accent = "puis un seuil."
+lead = "Le cours principal t’emmène de « qu’est-ce que le trading ? » jusqu’à ton premier trade démo. Les leçons s’ouvrent dans l’ordre."
+lessons = "leçons"
+stages = [
+  ["Les bases", "Ce qu’est le trading, comment l’or est coté, ce que coûte vraiment un trade, et ton compte démo."],
+  ["Séances et horaires", "Quand l’or bouge, quand il dort, et les heures qu’un débutant doit éviter, dans ton propre fuseau horaire."],
+  ["Ce qui fait bouger l’or", "Le dollar, les taux réels, les grandes annonces américaines et la peur : les forces derrière les plus gros mouvements de l’or."],
+  ["Lire le graphique", "Les bougies, les unités de temps, et une lecture en cinq étapes de n’importe quel graphique de l’or avant de chercher un trade."],
+  ["Price action", "Zones, structure et bougies de confirmation : la compétence centrale, sur laquelle s’appuie la suite du cours."],
+  ["Fibonacci et confluence", "Où les replis ont tendance à marquer une pause, et pourquoi un niveau compte plus quand plusieurs raisons s’alignent."],
+  ["Risque et psychologie", "Les stops, la taille de position, le rapport gain/risque, une perte maximale du jour, et la différence entre un mauvais trade et un trade perdant."],
+  ["Planifier et s’entraîner", "La configuration classique de bout en bout, ta routine quotidienne, ton plan écrit et ton premier trade démo."],
+]
+stage = "Étape"
+gate_eyebrow = "Le seuil"
+gate_title = "Prêt pour le réel"
+gate_text = "Pas d’argent réel avant d’avoir noté 50 trades démo sur au moins 8 semaines, dont au moins 90 % conformes à ton propre plan écrit. La discipline d’abord, mesurée."
+live_title = "Parcours réel"
+live_text = "Relire ton journal, éviter les arnaques, commencer petit avec de l’argent réel, et savoir quand grossir."
+advanced_title = "Parcours avancé"
+advanced_text = "D’autres stratégies, toutes construites sur les mêmes règles de risque."
+locked = "S’ouvre avec « Prêt pour le réel »"
+coming = "bientôt"
+
+[philosophy]
+quote = "La discipline d’abord. Les résultats, s’ils viennent, suivent."
+columns = [
+  ["Pas de signaux", "Tu apprends à lire le graphique toi-même. Telosgard ne te dit jamais quoi acheter ou vendre."],
+  ["Le risque d’abord", "Chaque leçon place le stop avant l’objectif, et 1 % par trade est le plafond."],
+  ["Des progrès mesurés", "Tu valides une leçon en la réexpliquant, et tu passes au réel seulement quand ton historique montre que c’est le moment."],
+]
+
+[about]
+eyebrow = "À propos"
+title = "Conçu pour enseigner,"
+accent = "pas pour vendre."
+text = [
+  "La plupart des formations au trading vendent des signaux, des captures de gains et des certitudes. Telosgard a été conçu pour faire l’inverse : expliquer comment fonctionne le marché et comment gérer le risque, assez lentement pour que ça reste.",
+  "Chaque fait d’une leçon est vérifié auprès d’une source de première main, comme CME Group, la CFTC, la FCA, l’ESMA ou la Réserve fédérale, et chaque leçon cite ses sources. Telosgard ne vend rien d’autre et ne travaille avec aucun courtier.",
+]
+company = "Telosgard est exploité par Telosgard Ventures LLC."
+founder_name = ""
+founder_line = ""
+
+[faq]
+eyebrow = "FAQ"
+title = "Les questions,"
+accent = "sans détour."
+items = [
+  ["Faut-il de l’expérience ?", "Non. Le cours part de « qu’est-ce que le trading ? » et ne suppose rien. Si tu trades déjà, les premières leçons iront vite."],
+  ["Est-ce un conseil financier ?", "Non. Telosgard est uniquement de la formation. Il ne te dit jamais quoi acheter ou vendre, et rien n’y est une recommandation."],
+  ["Recommandez-vous un courtier ?", "Non, et nous n’avons de lien avec aucun courtier. La leçon 42 montre comment vérifier qu’un courtier est agréé par le régulateur de ton pays."],
+  ["Combien ça coûte ?", "Rien, pour l’instant. Si des offres payantes arrivent un jour, tu verras le prix avant, et rien ne sera facturé sans ton accord."],
+  ["Combien de temps ça prend ?", "C’est à ton rythme. Les leçons prennent deux à cinq minutes. Atteindre « Prêt pour le réel » demande au moins 8 semaines de trading démo, volontairement."],
+  ["Faut-il de l’argent pour commencer ?", "Non. Tu t’entraînes sur un compte démo gratuit, avec de l’argent fictif, pendant tout le cours principal."],
+  ["Quelle plateforme ?", "Les exemples utilisent MetaTrader 5 (MT5), une plateforme gratuite que proposent la plupart des courtiers CFD, avec un compte démo."],
+  ["Qui est le Professeur Aurel ?", "Le tuteur IA du cours. Il évalue tes explications et répond à tes questions sur une partie de leçon. Ce que tu écris est envoyé à notre prestataire d’IA pour produire la réponse ; la politique de confidentialité explique comment c’est traité."],
+  ["Le cours existe-t-il en anglais ?", "Oui. Tout le cours, les quiz et le tuteur fonctionnent en français comme en anglais."],
+  ["Puis-je trader des CFD là où je vis ?", "Ça dépend de ton pays. Aux États-Unis, par exemple, les courtiers régulés ne proposent pas de CFD aux particuliers. Tout le monde peut suivre le cours ; vérifie les règles de ton pays avant de trader."],
+]
+
+[invite]
+eyebrow = "Rejoindre"
+title = "Demander une invitation."
+lead = "Telosgard fonctionne sur invitation pour l’instant. Laisse ton e-mail et nous t’enverrons une invitation personnelle."
+email = "E-mail"
+email_ph = "toi@exemple.com"
+level = "Ton expérience"
+levels = [["new", "Je débute"], ["demo", "Un peu de trading démo"], ["live", "Je trade en réel"]]
+news = "M’envoyer de temps en temps des nouvelles du produit (facultatif)"
+submit = "Demander une invitation"
+sending = "Envoi…"
+privacy_line = "Nous utilisons ton e-mail uniquement pour t’envoyer ton invitation."
+privacy_link = "Politique de confidentialité"
+risk_line = "La plupart des comptes CFD de particuliers perdent de l’argent (74 à 89 % selon l’analyse du régulateur européen)."
+done_title = "Demande reçue."
+done_text = "Nous t’enverrons ton invitation par e-mail."
+error = "Ça n’est pas passé. Vérifie ta connexion et réessaie."
+invalid = "Indique une adresse e-mail valide."
+closed_title = "Les demandes d’invitation ouvrent bientôt."
+closed_text = "Tu as déjà une invitation ou un compte ?"
+closed_link = "Se connecter"
+
+[footer]
+product = "Produit"
+company = "Société"
+legal = "Mentions"
+contact = "Contact"
+privacy = "Confidentialité"
+terms = "Conditions d’utilisation"
+risk = "Avertissement sur les risques"
+legal_soon = "Pages légales bientôt disponibles."
+notice = "Formation, pas de conseil financier. Trader des CFD comporte un risque élevé de perdre de l’argent."
+copyright = "© Telosgard Ventures LLC."
+email = "hello@telosgard.com"

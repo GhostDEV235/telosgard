@@ -68,11 +68,12 @@ pub fn Badge(#[prop(default = 56)] size: u32) -> impl IntoView {
 pub fn BigMomentOverlay() -> impl IntoView {
     let moments = expect_context::<Moments>();
     let close = move || moments.big.set(None);
-    let _ = window_event_listener(leptos::ev::keydown, move |e| {
-        if e.key() == "Escape" && moments.big.get_untracked().is_some() {
+    let esc = window_event_listener(leptos::ev::keydown, move |e| {
+        if e.key() == "Escape" && moments.big.try_get_untracked().flatten().is_some() {
             moments.big.set(None);
         }
     });
+    on_cleanup(move || esc.remove());
     Effect::new(move |_| {
         if moments.big.get().is_some() {
             set_timeout(
