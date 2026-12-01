@@ -314,5 +314,59 @@ One stage per wave (Stages 2–8, then the Live and Advanced Tracks). Each wave:
 
 Stage numbers above refer to the stage, not the lesson number; from Phase 9 every lesson after Lesson 1 moves up by one.
 
+## Landing page *(decided 2026-11-30; [landingPRD.md](landingPRD.md), [ADR 0009](adr/0009-landing-page-at-root-app-at-app.md))*
+
+Seven steps, each its own commit and deploy, in this order so nothing visible breaks between them. Steps 1–3 change the app; 4–6 add the landing page; 7 is launch.
+
+**Step 1: Fonts and a Content Security Policy for the whole site**
+- [ ] Self-host Newsreader and Plus Jakarta Sans (woff2, the weights in use) for the app and the dashboard; remove Google Fonts (privacy, REVIEW.md)
+- [ ] `_headers` in `dist/`: `Content-Security-Policy` with `default-src 'self'`, scripts and styles from `'self'` only (plus `'wasm-unsafe-eval'` for the Leptos bundles), `img-src 'self' data: blob:`, `connect-src 'self'`, `frame-ancestors 'none'`; plus `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`
+- [ ] Trunk's inline start-up `<script type="module">` and the app's inline `style` attributes: allow them by hash (scripts) and `style-src 'self' 'unsafe-inline'` (styles only), or move the start-up script to a file; never `'unsafe-inline'` for scripts
+- [ ] Check: the app and dashboard run with no CSP errors in the console (every screen, both languages); axe unchanged
+- **Exit:** no request leaves telosgard.com except the API and links the Learner clicks
+
+**Step 2: Move the app to `/app/`**
+- [ ] `crates/app/Trunk.toml`: `public_url = "/app/"`; `scripts/build.sh` copies the app to `dist/app/`
+- [ ] Every absolute path in the app and Worker that assumes `/` (assets, invite and reset links built from `url.origin`, the dashboard's "Preview it in the course" link, `/#lesson-…` links) points at `/app/`
+- [ ] Temporary `dist/index.html` that forwards `/#…` to `/app/#…` (replaced by the landing page in Step 4)
+- [ ] Tests: invite link, reset link and dashboard preview link all open `/app/#…`; an old `/#join-…` link still works
+- **Exit:** the app works at `/app/`, every old link still lands in it
+
+**Step 3: App touch-ups for the public**
+- [ ] Rename the "Appearance" panel to **Settings / Réglages** with a gear icon (sidebar button, aria-label, sheet title)
+- [ ] Stage 5's description says "the way your friend trades": reword for the public (EN and FR)
+- [ ] Settings → About links the Privacy notice, Terms and Risk disclosure (once published)
+
+**Step 4: The landing page, static**
+- [ ] `landing/` source: one HTML template, `landing.css` built on the app's colour tokens (shared token file, both themes), and `landing.en.toml` / `landing.fr.toml` holding all text
+- [ ] A small build script renders `dist/index.html` and `dist/fr/index.html` from the template and text files, pulling stage names, lesson counts and Advanced "coming" states from `telosgard-content` / the catalogue (LP-07); run from `scripts/build.sh`
+- [ ] Sections per PRD §4: top bar with mobile sheet (LP-06), hero with the Lesson 33 exercise (LP-01), How it works with the lot-size toggle (LP-02), Curriculum, Philosophy, About, FAQ, invite card, footer with the risk notice
+- [ ] Hash forwarding before first render (LP-05); first-visit French offer; `hreflang`, title, description and Open Graph image per language
+- [ ] Signed-in check via `/api/me` → "Resume lesson" (LP-10)
+- [ ] Logos from `~/Documents/Telosgard/logos` copied into `landing/assets/`
+- **Exit:** axe clean, both themes, both languages, 390 and 1280 px, no horizontal scroll (LP-09); Lighthouse performance ≥ 95 on mobile
+
+**Step 5: Invite Requests**
+- [ ] Migration `0008_invite_requests.sql`: email (unique, lower-cased), level, news opt-in, lang, ref, created_at, answered_at, invite_id
+- [ ] `POST /api/invite-requests` (public): validation, hidden trap field, ≥ 3 s since page load, ≤ 5 per IP per hour (short-lived counter, no IP stored with the request), duplicates and rejected bots answered with the normal confirmation (LP-03, LP-04); Worker tests for each rule
+- [ ] Dialog and section form wired to it; `?ref=` captured on arrival and kept for the session
+- [ ] Dashboard: **Invite Requests** page (Owner): list, filters, **Create invite** (Invite Link, marks answered), delete one or many, weekly counts by level and ref; audit-logged
+- **Exit:** a request made on the live page appears in the dashboard and turns into a working Invite Link
+
+**Step 6: Legal pages**
+- [ ] Render `docs/legal/*.md` to `/privacy`, `/terms`, `/risk` and the French addresses with the landing template — **only after counsel's review and the Owner's approval** (REVIEW.md placeholders filled)
+- [ ] Sign-up screen: "By creating an account you agree to the Terms and the Privacy notice", with the accepted version stored like the disclaimer's
+
+**Step 7: Launch checklist** *(Owner tasks marked ⓞ)*
+- [ ] ⓞ Workers Paid plan
+- [ ] ⓞ hello@telosgard.com via Cloudflare Email Routing
+- [ ] ⓞ Accept Cloudflare's and Anthropic's data processing agreements
+- [ ] ⓞ Founder name (and photo, optional) for the About section
+- [ ] ⓞ Counsel's answers to REVIEW.md (financial promotion, US residents, EU representative, risk figure)
+- [ ] Full French run of the grader lab passes; A7–A10 either written or shown as "coming"
+- [ ] Final sweep: axe, CSP console, links, both languages, both themes, phone and desktop
+
+**Backlog (not this project):** study-reminder emails and a progress summary in Settings, once email sending exists; Turnstile on the invite dialog only if spam gets through.
+
 ## Open items
 1. The Learner's live journal check for Phase 7 (a real verdict and a dispute). Test entries can now be deleted: "Delete this entry" on any entry for 24 hours after logging (two-step, permanent); if that empties the latest open Readiness Run, the run is removed too (added 2026-11-11, Artifact version 17).

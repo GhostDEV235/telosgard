@@ -195,6 +195,14 @@ A single-use link that lets one person create a **Learner** account. Expires aft
 A shareable code (for example GOLD-NOV) that lets a group create **Learner** accounts, up to a use limit and until an expiry date.
 _Avoid_: promo code, coupon (no money involved)
 
+**Invite Request**:
+A **Visitor**'s request to join, made on the landing page with an email and an experience level. The **Owner** answers it by creating an **Invite Link**. There are no cohorts, seats or start dates: everyone who joins learns at their own pace.
+_Avoid_: waitlist entry, seat reservation, cohort sign-up
+
+**Visitor**:
+Someone on the public landing page who has no account. Becomes a **Learner** by using an **Invite Link** or **Invite Code**.
+_Avoid_: lead, prospect, user
+
 **Password-Reset Link**:
 A one-time link the **Owner** or **Support** makes for a **Learner** who forgot their password, valid for 24 hours. Using it sets a new password and signs the account out everywhere.
 _Avoid_: reset email (Telosgard sends no email yet)

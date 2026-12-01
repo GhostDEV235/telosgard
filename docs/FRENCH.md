@@ -32,6 +32,8 @@ Telosgard's French edition speaks to the Learner with **tu**: warm, short senten
 | Journal Entry | Entrée du journal |
 | Plan Adherence · Adherence Verdict · Dispute | Respect du plan · Verdict · Contestation |
 | Learner | Apprenant·e (in prose: "tu") |
+| Settings (the panel with theme, language, account and About; gear icon) | Réglages |
+| Invite Request · Request an invite | Demande d'invitation · Demander une invitation |
 
 ## Market terms
 
