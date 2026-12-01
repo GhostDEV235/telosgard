@@ -335,9 +335,10 @@ Seven steps, each its own commit and deploy, in this order so nothing visible br
 - Done *(2026-11-30, local)*: `APP_PATH` in the Worker (`lesson-ids.ts`) and `APP` in the dashboard (`main.rs`) are the one place the address lives; invite, reset and invite-code links, "Go to the course" and "Preview it in the course" use it; the app itself only navigates by `#` routes, so it needed no change. `landing/index.html` (temporary) forwards `/` and any `/#…` to `/app/#…`. Tests assert the new link shape. Checked locally: `/#lesson-12`, `/#join-…` and `/` land in the app signed in; 6 app screens and the dashboard's links work; no CSP violations
 
 **Step 3: App touch-ups for the public**
-- [ ] Rename the "Appearance" panel to **Settings / Réglages** with a gear icon (sidebar button, aria-label, sheet title)
-- [ ] Stage 5's description says "the way your friend trades": reword for the public (EN and FR)
-- [ ] Settings → About links the Privacy notice, Terms and Risk disclosure (once published)
+- [x] Rename the "Appearance" panel to **Settings / Réglages** with a gear icon (sidebar button, aria-label, sheet title)
+- [x] Stage 5's description says "the way your friend trades": reword for the public (EN and FR)
+- [ ] Settings → About links the Privacy notice, Terms and Risk disclosure (once published; moved to Step 6)
+- Done *(2026-11-30, local)*: button, aria-label and sheet title read Settings / Réglages with a gear icon (sidebar and the phone header); internal names follow (`SettingsOpen`, `SettingsSheet`). Stage 5 now reads "the core skill the rest of the course builds on" / « sur laquelle s’appuie la suite du cours ». axe clean with the sheet open, English and French
 
 **Step 4: The landing page, static**
 - [ ] `landing/` source: one HTML template, `landing.css` built on the app's colour tokens (shared token file, both themes), and `landing.en.toml` / `landing.fr.toml` holding all text

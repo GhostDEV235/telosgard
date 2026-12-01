@@ -46,7 +46,7 @@ fn nav_icon(tab: Tab) -> impl IntoView {
 #[component]
 pub fn Sidebar() -> impl IntoView {
     let route = expect_context::<RwSignal<Route>>();
-    let appearance = expect_context::<crate::screens::shell::AppearanceOpen>().0;
+    let settings = expect_context::<crate::screens::shell::SettingsOpen>().0;
     let items = [(Tab::Today, "#today", t("Today", "Aujourd’hui")), (Tab::Practice, "#practice", t("Practice", "Entraînement")), (Tab::Tools, "#size", t("Tools", "Outils")), (Tab::Journal, "#journal", "Journal")];
     view! {
         <aside
@@ -90,15 +90,15 @@ pub fn Sidebar() -> impl IntoView {
             <div class="border-t border-hairline px-3 py-3">
                 <button
                     type="button"
-                    aria-label=t("Appearance and about", "Apparence et à propos")
+                    aria-label=t("Settings", "Réglages")
                     class="press flex min-h-10 w-full items-center gap-3 rounded-btn px-2.5 text-left text-callout text-text-muted hover:bg-surface/60 hover:text-text"
-                    on:click=move |_| appearance.set(true)
+                    on:click=move |_| settings.set(true)
                 >
                     <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
-                        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7" />
-                        <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7" />
                     </svg>
-                    {t("Appearance", "Apparence")}
+                    {t("Settings", "Réglages")}
                 </button>
             </div>
         </aside>

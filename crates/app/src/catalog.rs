@@ -93,7 +93,7 @@ pub const SECTIONS: &[Section] = &[
     Section {
         eyebrow: Tx("Stage 5", "Étape 5"),
         title: Tx("Price Action", "Price action"),
-        blurb: Tx("Zones, structure and confirmation candles: the core skill, and the way your friend trades.", "Zones, structure et bougies de confirmation : la compétence centrale, et la façon dont trade ton ami."),
+        blurb: Tx("Zones, structure and confirmation candles: the core skill the rest of the course builds on.", "Zones, structure et bougies de confirmation : la compétence centrale, sur laquelle s’appuie la suite du cours."),
         lessons: &[
             (Numbered(24), Tx("Support & resistance zones", "Zones de support et de résistance")),
             (Numbered(25), Tx("Market structure: BOS & CHoCH", "Structure du marché : BOS et CHoCH")),

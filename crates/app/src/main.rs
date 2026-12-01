@@ -68,8 +68,8 @@ fn App() -> impl IntoView {
         }
         l
     });
-    // Kept outside the shell, so the Appearance sheet stays open across a language switch.
-    provide_context(screens::shell::AppearanceOpen(RwSignal::new(false)));
+    // Kept outside the shell, so the Settings sheet stays open across a language switch.
+    provide_context(screens::shell::SettingsOpen(RwSignal::new(false)));
 
     // Content renders immediately; saved progress arrives when the platform answers.
     store.start(progress, theme, disclaimer, lang, notices);

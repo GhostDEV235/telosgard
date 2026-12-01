@@ -1,4 +1,4 @@
-//! App frame: routed screen, tab bar, sub-screen bar, toast, appearance and disclaimer sheets.
+//! App frame: routed screen, tab bar, sub-screen bar, toast, Settings and disclaimer sheets.
 
 use crate::router::{DrillKind, Route, Tab};
 use crate::screens::{home::Home, journal, lesson::LessonScreen, practice, tools};
@@ -15,7 +15,7 @@ const DISCLAIMER_KEY: &str = "gs-disclaimer";
 pub fn Shell() -> impl IntoView {
     let route = expect_context::<RwSignal<Route>>();
     let disclaimer = expect_context::<DisclaimerOpen>();
-    let appearance = expect_context::<AppearanceOpen>().0;
+    let settings = expect_context::<SettingsOpen>().0;
     provide_context(crate::screens::lesson::TutorLog(RwSignal::new(Vec::new())));
     provide_context(crate::screens::lesson::LessonUi::new());
     provide_context(crate::ui::moments::Moments::new());
@@ -93,7 +93,7 @@ pub fn Shell() -> impl IntoView {
         }}
         <Toast />
         <crate::ui::moments::BigMomentOverlay />
-        <AppearanceSheet open=appearance />
+        <SettingsSheet open=settings />
         <Disclaimer open=disclaimer.0 />
     }
 }
@@ -161,7 +161,7 @@ fn local_version(raw: &str) -> u32 {
 }
 
 #[derive(Clone, Copy)]
-pub struct AppearanceOpen(pub RwSignal<bool>);
+pub struct SettingsOpen(pub RwSignal<bool>);
 
 /// Large-title header used by the four top-level tabs.
 #[component]
@@ -172,7 +172,7 @@ pub fn LargeTitle(
     #[prop(optional)]
     accent: Option<&'static str>,
 ) -> impl IntoView {
-    let appearance = expect_context::<AppearanceOpen>().0;
+    let settings = expect_context::<SettingsOpen>().0;
     view! {
         <header class="flex items-end justify-between gap-4 pt-4">
             <div class="min-w-0">
@@ -181,13 +181,13 @@ pub fn LargeTitle(
             </div>
             <button
                 type="button"
-                aria-label=t("Appearance and about", "Apparence et à propos")
+                aria-label=t("Settings", "Réglages")
                 class="press mb-1 grid size-10 shrink-0 place-items-center rounded-full bg-surface text-title2 shadow-card lg:hidden"
-                on:click=move |_| appearance.set(true)
+                on:click=move |_| settings.set(true)
             >
                 <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
-                    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-                    <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+                    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8" />
                 </svg>
             </button>
         </header>
@@ -261,12 +261,12 @@ fn TabBar() -> impl IntoView {
 }
 
 #[component]
-fn AppearanceSheet(open: RwSignal<bool>) -> impl IntoView {
+fn SettingsSheet(open: RwSignal<bool>) -> impl IntoView {
     let theme = expect_context::<RwSignal<ThemeChoice>>();
     let lang = expect_context::<crate::i18n::LangSignal>();
     let disclaimer = expect_context::<DisclaimerOpen>().0;
     view! {
-        <Sheet open=open title=t("Appearance", "Apparence")>
+        <Sheet open=open title=t("Settings", "Réglages")>
             <Segmented
                 label=t("Theme", "Thème")
                 value=theme

@@ -1,5 +1,5 @@
 //! Accounts (ADR 0004): the sign-in screen, joining with an invite link, and the account section of
-//! the Appearance sheet (sign out; for the owner, invite a tester). Telosgard is invite-only.
+//! the Settings sheet (sign out; for the owner, invite a tester). Telosgard is invite-only.
 
 use crate::i18n::{t, ts};
 use crate::platform::{self, PlatformError};
@@ -18,7 +18,7 @@ fn reload_to(hash: &str) {
 #[component]
 fn Card(children: Children) -> impl IntoView {
     let lang = expect_context::<crate::i18n::LangSignal>();
-    // Signed out, the Appearance sheet isn't reachable, so the language switch lives here too.
+    // Signed out, the Settings sheet isn't reachable, so the language switch lives here too.
     let other = move || match lang.get() {
         crate::i18n::Lang::En => (crate::i18n::Lang::Fr, "Français", "fr"),
         crate::i18n::Lang::Fr => (crate::i18n::Lang::En, "English", "en"),
@@ -241,7 +241,7 @@ pub fn Join(token: String) -> impl IntoView {
     }
 }
 
-/// Inside the Appearance sheet: who is signed in, sign out, and (owner) invite a tester.
+/// Inside the Settings sheet: who is signed in, sign out, and (owner) invite a tester.
 #[component]
 pub fn AccountSection() -> impl IntoView {
     let store = expect_context::<crate::store::Store>();
