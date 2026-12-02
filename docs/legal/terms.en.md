@@ -2,7 +2,7 @@
 
 # Terms of use
 
-*Effective [DATE]. These terms are an agreement between you and Telosgard Ventures LLC, [REGISTERED ADDRESS], [STATE OF FORMATION], USA ("Telosgard", "we"). Contact: hello@telosgard.com.*
+*Effective [DATE]. These terms are an agreement between you and Telosgard Ventures LLC, [REGISTERED ADDRESS], [STATE OF FORMATION], USA ("Telosgard", "we"). Contact: contact@telosgard.com.*
 
 ## 1. What Telosgard is
 
@@ -68,4 +68,4 @@ If we change these terms in a way that matters, we'll show a notice in the app b
 
 ## 13. Contact
 
-hello@telosgard.com
+contact@telosgard.com

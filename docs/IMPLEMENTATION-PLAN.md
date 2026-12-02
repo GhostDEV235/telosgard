@@ -369,7 +369,7 @@ Seven steps, each its own commit and deploy, in this order so nothing visible br
 
 **Step 7: Launch checklist** *(Owner tasks marked ⓞ)*
 - [ ] ⓞ Workers Paid plan
-- [ ] ⓞ hello@telosgard.com via Cloudflare Email Routing
+- [ ] ⓞ contact@telosgard.com via Cloudflare Email Routing
 - [ ] ⓞ Accept Cloudflare's and Anthropic's data processing agreements
 - [ ] ⓞ Founder name (and photo, optional) for the About section
 - [ ] ⓞ Counsel's answers to REVIEW.md (financial promotion, US residents, EU representative, risk figure)

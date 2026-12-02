@@ -2,7 +2,7 @@
 
 # Conditions d’utilisation
 
-*En vigueur le [DATE]. Ces conditions forment un accord entre toi et Telosgard Ventures LLC, [ADRESSE DU SIÈGE], [ÉTAT DE CONSTITUTION], États-Unis (« Telosgard », « nous »). Contact : hello@telosgard.com.*
+*En vigueur le [DATE]. Ces conditions forment un accord entre toi et Telosgard Ventures LLC, [ADRESSE DU SIÈGE], [ÉTAT DE CONSTITUTION], États-Unis (« Telosgard », « nous »). Contact : contact@telosgard.com.*
 
 ## 1. Ce qu’est Telosgard
 
@@ -68,6 +68,6 @@ Si nous modifions ces conditions de manière importante, nous l’indiquerons da
 
 ## 13. Contact
 
-hello@telosgard.com
+contact@telosgard.com
 
 *En cas de différence, la version anglaise fait foi. [À confirmer : certains pays imposent la version dans leur langue.]*

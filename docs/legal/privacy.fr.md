@@ -2,7 +2,7 @@
 
 # Politique de confidentialité
 
-*En vigueur le [DATE]. Telosgard est exploité par Telosgard Ventures LLC, [ADRESSE DU SIÈGE], [ÉTAT DE CONSTITUTION], États-Unis (« Telosgard », « nous »). Contact : hello@telosgard.com.*
+*En vigueur le [DATE]. Telosgard est exploité par Telosgard Ventures LLC, [ADRESSE DU SIÈGE], [ÉTAT DE CONSTITUTION], États-Unis (« Telosgard », « nous »). Contact : contact@telosgard.com.*
 
 Cette politique explique quelles données personnelles Telosgard collecte, pourquoi, qui d’autre les traite, combien de temps nous les gardons, et quels sont tes droits. Telosgard est un service de formation : il explique comment fonctionne le trading de l’or. Il n’ouvre pas de compte de trading, ne détient pas d’argent et ne donne aucun conseil financier.
 
@@ -66,7 +66,7 @@ Telosgard utilise un seul cookie, indispensable : le cookie de session de conn
 
 ## 7. Tes droits
 
-Selon l’endroit où tu vis (notamment au titre du RGPD de l’UE ou du Royaume-Uni et du droit californien), tu peux demander à **accéder** à tes données, les **rectifier**, les **effacer** ou en **recevoir une copie**, **t’opposer** à leur usage ou le **limiter**, et **retirer ton consentement** à tout moment. Tu peux supprimer ton compte toi-même dans Réglages. Pour le reste, écris à hello@telosgard.com ; nous répondons sous un mois. Tu peux aussi saisir l’autorité de protection des données de ton pays (en France, la CNIL).
+Selon l’endroit où tu vis (notamment au titre du RGPD de l’UE ou du Royaume-Uni et du droit californien), tu peux demander à **accéder** à tes données, les **rectifier**, les **effacer** ou en **recevoir une copie**, **t’opposer** à leur usage ou le **limiter**, et **retirer ton consentement** à tout moment. Tu peux supprimer ton compte toi-même dans Réglages. Pour le reste, écris à contact@telosgard.com ; nous répondons sous un mois. Tu peux aussi saisir l’autorité de protection des données de ton pays (en France, la CNIL).
 
 ## 8. Âge
 

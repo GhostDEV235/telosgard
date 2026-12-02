@@ -46,7 +46,7 @@ French speakers are served in French from day one.
 6. **FAQ** (`<details>` disclosures): Do I need experience? · Is this financial advice? · Do you recommend a broker? · What does it cost? (free for now) · How long does it take? (self-paced; Live Readiness takes at least 8 weeks of demo trading) · Do I need money to start? (no, a free demo account) · Which platform? (MT5) · Who is Professor Aurel? (an AI tutor; what's sent to it, per the Privacy notice) · Is it available in French? · Can US residents use it? [wording pending counsel].
 7. **Request an invite.** Centred card with the same form as the dialog (§5).
 
-**Footer** (darkest canvas): Product (How it works, Curriculum, FAQ, Sign in) · Company (About, Contact) · Legal (Privacy, Terms, Risk) · Contact (hello@telosgard.com); the notice *"Education, not financial advice. Trading CFDs carries a high risk of losing money."*; © Telosgard Ventures LLC.
+**Footer** (darkest canvas): Product (How it works, Curriculum, FAQ, Sign in) · Company (About, Contact) · Legal (Privacy, Terms, Risk) · Contact (contact@telosgard.com); the notice *"Education, not financial advice. Trading CFDs carries a high risk of losing money."*; © Telosgard Ventures LLC.
 
 ## 5. Invite Request
 

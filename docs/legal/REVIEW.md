@@ -39,6 +39,6 @@ The short notice on every page stays the app's wording: *"Education, not financi
 
 - **Self-host the fonts** (Newsreader, Plus Jakarta Sans) instead of loading them from Google Fonts. It removes the transfer of every visitor's IP address to Google (German courts have fined sites for this) and the privacy notice's Google paragraph.
 - **Accept the DPAs** with Cloudflare and Anthropic.
-- **Set up hello@telosgard.com** (Cloudflare Email Routing) before the documents name it.
+- **Set up contact@telosgard.com** (Cloudflare Email Routing) before the documents name it.
 - **Show the documents in the app:** link them in Settings → About and on the sign-up screen ("By creating an account you agree to the Terms and Privacy notice").
 - **Record acceptance version:** the disclaimer already stores the version accepted; do the same for the terms.

@@ -2,7 +2,7 @@
 
 # Privacy notice
 
-*Effective [DATE]. Telosgard is operated by Telosgard Ventures LLC, [REGISTERED ADDRESS], [STATE OF FORMATION], USA ("Telosgard", "we"). Contact: hello@telosgard.com.*
+*Effective [DATE]. Telosgard is operated by Telosgard Ventures LLC, [REGISTERED ADDRESS], [STATE OF FORMATION], USA ("Telosgard", "we"). Contact: contact@telosgard.com.*
 
 This notice explains what personal data Telosgard collects, why, who else handles it, how long we keep it, and your rights. Telosgard is an education service: it teaches how gold trading works. It does not open trading accounts, hold money or give financial advice.
 
@@ -66,7 +66,7 @@ Telosgard uses one essential cookie: the sign-in session cookie (marked HttpOnly
 
 ## 7. Your rights
 
-Depending on where you live (including under the EU/UK GDPR and California law), you can ask to **access**, **correct**, **delete** or **receive a copy** of your data, **object** to or **restrict** our use of it, and **withdraw consent** at any time. You can delete your account yourself in Settings. For anything else, email hello@telosgard.com; we'll answer within one month. You can also complain to your data protection authority.
+Depending on where you live (including under the EU/UK GDPR and California law), you can ask to **access**, **correct**, **delete** or **receive a copy** of your data, **object** to or **restrict** our use of it, and **withdraw consent** at any time. You can delete your account yourself in Settings. For anything else, email contact@telosgard.com; we'll answer within one month. You can also complain to your data protection authority.
 
 ## 8. Age
 
