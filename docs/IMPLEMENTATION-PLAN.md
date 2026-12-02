@@ -361,7 +361,9 @@ Seven steps, each its own commit and deploy, in this order so nothing visible br
 **Search and sharing** *(2026-11-30)*
 - [x] `robots.txt` (only `/api/` blocked; the app and dashboard send `X-Robots-Tag: noindex`, which crawlers must be allowed to fetch to see), `sitemap.xml` with hreflang pairs (generated; legal pages join once published), schema.org Organization / WebSite / Course data
 - [x] Social preview images `og-en.png` / `og-fr.png` (1200 × 630), rendered from the hero text by `scripts/og-image.py` with headless Chrome and committed; `og:image` and `twitter:card` tags per language. Re-run the script when the hero text changes
-- [ ] ⓞ Google Search Console (Domain property, verified through Cloudflare), submit `sitemap.xml`, request indexing of `/` and `/fr/`; Bing Webmaster Tools (import from Google); Cloudflare Crawler Hints on; a Cloudflare Redirect Rule from www to the root domain (301)
+- [x] Google Search Console (URL-prefix property, verified by a meta tag in the landing head), `sitemap.xml` submitted and read (2 pages)
+- [x] IndexNow (Bing, Yandex, Seznam, Naver, Yep): key file `landing/site/<key>.txt`, `scripts/indexnow.py` submits the sitemap URLs; CI runs it after a main deploy when the landing or lessons changed
+- [ ] ⓞ Request indexing of `/` and `/fr/` in Search Console; Bing Webmaster Tools (import from Google) for reports; Cloudflare Crawler Hints on; a Cloudflare Redirect Rule from www to the root domain (301)
 
 **Step 6: Legal pages**
 - [ ] Render `docs/legal/*.md` to `/privacy`, `/terms`, `/risk` and the French addresses with the landing template — **only after counsel's review and the Owner's approval** (REVIEW.md placeholders filled)

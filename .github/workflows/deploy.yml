@@ -91,3 +91,16 @@ jobs:
         run: |
           npx wrangler d1 migrations apply telosgard --remote
           npx wrangler deploy
+
+      - name: Tell search engines (IndexNow)
+        # Only when the public pages may have changed, and never fails the deploy.
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          before="${{ github.event.before }}"
+          if git fetch -q --depth=1 origin "$before" 2>/dev/null \
+             && git diff --quiet "$before" HEAD -- landing scripts/landing.py crates/content/lessons; then
+            echo "Public pages unchanged; not pinging IndexNow."
+          else
+            python3 scripts/indexnow.py
+          fi
