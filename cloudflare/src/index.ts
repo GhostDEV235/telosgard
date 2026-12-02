@@ -36,6 +36,7 @@ import { askClaude, ClaudeError, parseTier, type MessagesClient, type Mode } fro
 import { claudeLimits, currentDisclaimer, maintenance, writeSetting, type SettingsEnv } from "./settings";
 import { APP_PATH } from "./lesson-ids";
 import { purgeOldInviteRequests, submitInviteRequest } from "./invite-requests";
+import { sendInviteAlert } from "./alerts";
 
 export interface Env extends SettingsEnv {
   FILES: R2Bucket;
@@ -44,6 +45,10 @@ export interface Env extends SettingsEnv {
   ANTHROPIC_API_KEY?: string;
   /** "true" once the privacy notice is public (docs/landingPRD.md §5); the landing form follows it. */
   INVITE_REQUESTS_OPEN?: string;
+  /** Email Routing send_email binding for Owner alerts (src/alerts.ts). */
+  ALERTS?: SendEmail;
+  /** Worker secret: the verified address that gets the alerts. Unset means no alerts. */
+  ALERT_EMAIL?: string;
 }
 
 /** The Owner (an OWNER_EMAILS address, or the localhost dev user) gets the Owner's limit; everyone else the Learner limit. */
@@ -68,8 +73,8 @@ const json = (body: unknown, status = 200) =>
 const fail = (status: number, code: string, message: string) => json({ code, message }, status);
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    return handle(request, env, realClient);
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+    return handle(request, env, realClient, ctx);
   },
   async scheduled(_event: ScheduledController, env: Env): Promise<void> {
     const n = await eraseDue(env);
@@ -81,18 +86,19 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
-export async function handle(request: Request, env: Env, makeClient: ClientFactory): Promise<Response> {
+/** `ctx` lets work finish after the response (the invite alert); without it (tests) that work is awaited. */
+export async function handle(request: Request, env: Env, makeClient: ClientFactory, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
-      return await route(request, env, url, makeClient);
+      return await route(request, env, url, makeClient, ctx);
     } catch (e) {
       console.error("api error", e);
       return fail(500, "unavailable", "Something went wrong on the server.");
     }
 }
 
-async function route(request: Request, env: Env, url: URL, makeClient: ClientFactory): Promise<Response> {
+async function route(request: Request, env: Env, url: URL, makeClient: ClientFactory, ctx?: ExecutionContext): Promise<Response> {
   const path = url.pathname.slice("/api/".length).split("/").filter(Boolean);
   const method = request.method;
   if (path[0] === "auth") {
@@ -110,6 +116,11 @@ async function route(request: Request, env: Env, url: URL, makeClient: ClientFac
 
   if (path[0] === "invite-requests" && path.length === 1 && method === "POST") {
     const r = await submitInviteRequest(env.DB, await request.json().catch(() => null), request.headers.get("cf-connecting-ip"), env.INVITE_REQUESTS_OPEN === "true");
+    if (r.ok && r.stored) {
+      const alert = sendInviteAlert(env, r.stored.level, r.stored.lang);
+      if (ctx) ctx.waitUntil(alert);
+      else await alert;
+    }
     return r.ok ? json({ ok: true }) : fail(r.status, r.status === 404 ? "not_found" : "invalid_argument", r.message);
   }
 

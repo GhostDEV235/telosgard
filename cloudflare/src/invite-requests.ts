@@ -16,16 +16,17 @@ export const RETAIN_ANSWERED_MS = 365 * 24 * 3600_000;
 const LEVELS = ["new", "demo", "live"] as const;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,63}$/;
 
-export type SubmitResult = { ok: true } | { ok: false; status: 400 | 404; message: string };
+/** `stored` holds the new request's level and language when one was saved (for the Owner alert), else null. */
+export type SubmitResult = { ok: true; stored: { level: string; lang: string } | null } | { ok: false; status: 400 | 404; message: string };
 
 /** Handles POST /api/invite-requests. `open` is the INVITE_REQUESTS_OPEN switch. */
 export async function submitInviteRequest(db: D1Database, raw: unknown, ip: string | null, open: boolean, now = Date.now()): Promise<SubmitResult> {
   if (!open) return { ok: false, status: 404, message: "Invite requests aren't open yet." };
   const b = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
   // Bots: the trap field filled, or sent faster than a person could. Quietly accepted, nothing stored.
-  if (typeof b.website === "string" && b.website.trim() !== "") return { ok: true };
+  if (typeof b.website === "string" && b.website.trim() !== "") return { ok: true, stored: null };
   const elapsed = Number(b.elapsedMs);
-  if (!Number.isFinite(elapsed) || elapsed < MIN_ELAPSED_MS) return { ok: true };
+  if (!Number.isFinite(elapsed) || elapsed < MIN_ELAPSED_MS) return { ok: true, stored: null };
 
   const email = typeof b.email === "string" ? b.email.trim().toLowerCase() : "";
   if (email.length > 254 || !EMAIL.test(email)) return { ok: false, status: 400, message: "Please enter a valid email address." };
@@ -34,12 +35,12 @@ export async function submitInviteRequest(db: D1Database, raw: unknown, ip: stri
   const ref = typeof b.ref === "string" && /^[\w.-]{1,40}$/.test(b.ref) ? b.ref : null;
   const news = b.news === true ? 1 : 0;
 
-  if (ip && !(await withinRate(db, ip, now))) return { ok: true };
-  await db
+  if (ip && !(await withinRate(db, ip, now))) return { ok: true, stored: null };
+  const r = await db
     .prepare("INSERT OR IGNORE INTO invite_requests (id, email, level, news, lang, ref, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")
     .bind(crypto.randomUUID(), email, level, news, lang, ref, now)
     .run();
-  return { ok: true };
+  return { ok: true, stored: r.meta.changes ? { level, lang } : null };
 }
 
 /** Counts this request against its IP's hourly allowance; false once the allowance is used up. */

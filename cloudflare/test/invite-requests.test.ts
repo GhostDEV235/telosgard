@@ -10,8 +10,8 @@ const ip = () => `198.51.100.${++ipN}`;
 
 describe("Invite Requests (landing page)", () => {
   it("stores a valid request once, lower-cased, without any IP address", async () => {
-    expect(await submitInviteRequest(db(), ok, ip(), true)).toEqual({ ok: true });
-    expect(await submitInviteRequest(db(), { ...ok, email: "ada@example.com" }, ip(), true)).toEqual({ ok: true });
+    expect(await submitInviteRequest(db(), ok, ip(), true)).toMatchObject({ ok: true });
+    expect(await submitInviteRequest(db(), { ...ok, email: "ada@example.com" }, ip(), true)).toMatchObject({ ok: true });
     const row = await db().prepare("SELECT * FROM invite_requests WHERE email = 'ada@example.com'").first<Record<string, unknown>>();
     expect(row).toMatchObject({ level: "demo", news: 1, lang: "fr", ref: "youtube", answered_at: null });
     expect(Object.values(row!).join(" ")).not.toContain("198.51.100");
@@ -19,9 +19,9 @@ describe("Invite Requests (landing page)", () => {
   });
 
   it("quietly drops bots: the trap field, or a form sent too fast", async () => {
-    expect(await submitInviteRequest(db(), { ...ok, email: "trap@example.com", website: "http://spam" }, ip(), true)).toEqual({ ok: true });
-    expect(await submitInviteRequest(db(), { ...ok, email: "fast@example.com", elapsedMs: 400 }, ip(), true)).toEqual({ ok: true });
-    expect(await submitInviteRequest(db(), { ...ok, email: "notime@example.com", elapsedMs: undefined }, ip(), true)).toEqual({ ok: true });
+    expect(await submitInviteRequest(db(), { ...ok, email: "trap@example.com", website: "http://spam" }, ip(), true)).toMatchObject({ ok: true });
+    expect(await submitInviteRequest(db(), { ...ok, email: "fast@example.com", elapsedMs: 400 }, ip(), true)).toMatchObject({ ok: true });
+    expect(await submitInviteRequest(db(), { ...ok, email: "notime@example.com", elapsedMs: undefined }, ip(), true)).toMatchObject({ ok: true });
     expect(await count("trap@example.com")).toBe(0);
     expect(await count("fast@example.com")).toBe(0);
     expect(await count("notime@example.com")).toBe(0);

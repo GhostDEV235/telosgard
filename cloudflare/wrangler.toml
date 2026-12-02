@@ -31,6 +31,11 @@ migrations_dir = "migrations"
 binding = "FILES"
 bucket_name = "telosgard-files"
 
+# Owner alerts (src/alerts.ts): Email Routing sends to verified destination addresses only. The
+# address is the ALERT_EMAIL secret, so it stays out of this public repo.
+[[send_email]]
+name = "ALERTS"
+
 [vars]
 # Claude calls per 24 hours: the owner (OWNER_EMAILS, a secret) and everyone else (testers).
 CLAUDE_DAILY_LIMIT = "300"

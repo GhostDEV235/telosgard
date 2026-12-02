@@ -8,6 +8,7 @@ body {
   padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
 }
 img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }  /* the invite form sets display: grid, which would beat hidden */
 a { color: inherit; text-underline-offset: 4px; }
 h1, h2, h3, p, ol, ul, dl, dd, blockquote, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
