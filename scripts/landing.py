@@ -159,6 +159,7 @@ def page(t, data):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(t["meta"]["title"])}</title>
 <meta name="description" content="{e(t["meta"]["description"])}">
+<meta name="google-site-verification" content="TtwM3jVhqP-Fdgyr4bkcGGiTupC_LfpvNXJqddQYimw">
 <link rel="canonical" href="https://telosgard.com{t["path"]}">
 <link rel="alternate" hreflang="en" href="https://telosgard.com/">
 <link rel="alternate" hreflang="fr" href="https://telosgard.com/fr/">
