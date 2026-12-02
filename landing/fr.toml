@@ -146,6 +146,8 @@ submit = "Demander une invitation"
 sending = "Envoi…"
 privacy_line = "Nous utilisons ton e-mail uniquement pour t’envoyer ton invitation."
 privacy_link = "Politique de confidentialité"
+# Affiché à la place du lien tant que la politique complète n’est pas publiée.
+privacy_inline = "Nous utilisons ton e-mail et ton niveau uniquement pour t’envoyer une invitation, jamais pour du marketing sauf si tu coches la case ci-dessus. Nous gardons une demande jusqu’à notre réponse, puis 12 mois. Pour la faire supprimer plus tôt, écris à hello@telosgard.com."
 risk_line = "La plupart des comptes CFD de particuliers perdent de l’argent (74 à 89 % selon l’analyse du régulateur européen)."
 done_title = "Demande reçue."
 done_text = "Nous t’enverrons ton invitation par e-mail."

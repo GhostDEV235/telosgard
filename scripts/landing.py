@@ -25,7 +25,9 @@ SECTIONS = ("top", "main", "how", "curriculum", "philosophy", "about", "faq", "i
 
 # Switches the Owner flips (PRD §5, §9): the invite form collects emails only once the privacy notice
 # is public, and the footer links the legal pages only once they're published.
-INVITES_OPEN = False or os.environ.get("LANDING_INVITES_OPEN") == "1"  # the env var is for local previews only
+# Opened 2026-12-01 at the Owner's request; until LEGAL_PUBLISHED, the form carries a short privacy
+# statement (privacy_inline) instead of a link to the full notice.
+INVITES_OPEN = True
 LEGAL_PUBLISHED = False
 LEGAL = {"en": {"privacy": "/privacy", "terms": "/terms", "risk": "/risk"},
          "fr": {"privacy": "/fr/confidentialite", "terms": "/fr/conditions", "risk": "/fr/risques"}}
@@ -135,7 +137,8 @@ def page(t, data):
             f'<label class="check"><input type="checkbox" name="news"> <span>{e(inv["news"])}</span></label>'
             f'<button type="submit" class="pill primary wide">{e(inv["submit"])}</button>'
             f'<p class="fine" role="status" aria-live="polite"></p>'
-            f'<p class="fine">{e(inv["privacy_line"])} <a href="{legal["privacy"]}">{e(inv["privacy_link"])}</a></p>'
+            + (f'<p class="fine">{e(inv["privacy_line"])} <a href="{legal["privacy"]}">{e(inv["privacy_link"])}</a></p>' if LEGAL_PUBLISHED
+               else f'<p class="fine">{e(inv["privacy_inline"])}</p>') +
             f'<p class="fine">{e(inv["risk_line"])}</p></form>'
             f'<div class="done" hidden><p class="done-title">{e(inv["done_title"])}</p><p>{e(inv["done_text"])}</p></div>')
     else:
