@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALERT_FROM, ALERT_QUIET_MS, inviteAlert, sendInviteAlert } from "../src/alerts";
+import { ALERT_FROM, ALERT_QUIET_MS, inviteAlert, mime, sendInviteAlert } from "../src/alerts";
 import { db } from "./helpers";
 
 const T = 1_900_000_000_000;
@@ -34,11 +34,19 @@ describe("invite alerts", () => {
     const ALERTS = { send: async (m: unknown) => { sent.push(m); return {} as EmailSendResult; } } as unknown as SendEmail;
     await sendInviteAlert({ DB: db(), ALERTS, ALERT_EMAIL: "owner@example.com" }, "new", "en", T);
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ to: "owner@example.com", from: { email: ALERT_FROM } });
+    expect(sent[0]).toMatchObject({ to: "owner@example.com", from: ALERT_FROM });
 
     await sendInviteAlert({ DB: db(), ALERTS }, "new", "en", T); // no address: nothing sent
     const broken = { send: async () => { throw new Error("not verified"); } } as unknown as SendEmail;
     await expect(sendInviteAlert({ DB: db(), ALERTS: broken, ALERT_EMAIL: "x@example.com" }, "new", "en", T)).resolves.toBeUndefined();
     expect(sent).toHaveLength(1);
+  });
+
+  it("builds a plain-text message with the headers mail servers need", () => {
+    const raw = mime("owner@example.com", "New invite request (1 waiting)", "line one\nline two", T);
+    expect(raw).toMatch(/^From: Telosgard <alerts@telosgard\.com>\r\nTo: <owner@example\.com>\r\nSubject: New invite request \(1 waiting\)\r\n/);
+    expect(raw).toContain("\r\nMessage-ID: <");
+    expect(raw).toContain("\r\nDate: ");
+    expect(raw.endsWith("\r\n\r\nline one\r\nline two")).toBe(true);
   });
 });

@@ -5,6 +5,8 @@
 // The email names the experience level and language only, never the requester's address: the Owner
 // reads that in the dashboard, so personal data stays out of the mailbox.
 
+import { EmailMessage } from "cloudflare:email";
+
 export const ALERT_FROM = "alerts@telosgard.com";
 /** One email per burst: a request within this long of the previous one doesn't send another. */
 export const ALERT_QUIET_MS = 15 * 60_000;
@@ -47,8 +49,27 @@ export async function sendInviteAlert(env: AlertEnv, level: string, lang: string
   try {
     const msg = await inviteAlert(env.DB, level, lang, now);
     if (!msg) return;
-    await env.ALERTS.send({ from: { name: "Telosgard", email: ALERT_FROM }, to: env.ALERT_EMAIL, subject: msg.subject, text: msg.text });
+    // A raw MIME message (Email Routing's documented form); the composed-object form belongs to the
+    // separate Email Sending product, which this domain isn't set up for: alerts sent that way never arrived.
+    await env.ALERTS.send(new EmailMessage(ALERT_FROM, env.ALERT_EMAIL, mime(env.ALERT_EMAIL, msg.subject, msg.text, now)));
+    console.log("invite alert sent");
   } catch (e) {
     console.error("invite alert failed", e);
   }
+}
+
+/** A plain-text email. Subject and body are ASCII (built above), so no encoding is needed. */
+export function mime(to: string, subject: string, text: string, now = Date.now()): string {
+  return [
+    `From: Telosgard <${ALERT_FROM}>`,
+    `To: <${to}>`,
+    `Subject: ${subject}`,
+    `Date: ${new Date(now).toUTCString()}`,
+    `Message-ID: <${crypto.randomUUID()}@telosgard.com>`,
+    "MIME-Version: 1.0",
+    "Content-Type: text/plain; charset=utf-8",
+    "Content-Transfer-Encoding: 7bit",
+    "",
+    text.replace(/\r?\n/g, "\r\n"),
+  ].join("\r\n");
 }
