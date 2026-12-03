@@ -45,7 +45,11 @@ export async function inviteAlert(db: D1Database, level: string, lang: string, n
 
 /** Sends the alert if the binding and address are set. Never throws: a failed alert mustn't fail the request. */
 export async function sendInviteAlert(env: AlertEnv, level: string, lang: string, now = Date.now()): Promise<void> {
-  if (!env.ALERTS || !env.ALERT_EMAIL) return;
+  if (!env.ALERTS || !env.ALERT_EMAIL) {
+    // Unset, or set empty (`wrangler secret put` run without a terminal prompt can store ""): say so in the logs.
+    if (env.ALERTS) console.warn("invite alert skipped: the ALERT_EMAIL secret is empty");
+    return;
+  }
   try {
     const msg = await inviteAlert(env.DB, level, lang, now);
     if (!msg) return;
