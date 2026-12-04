@@ -12,6 +12,10 @@
 //   GET  /api/admin/enrollment      → { links, codes }
 //   POST /api/admin/enrollment/links · DELETE /api/admin/enrollment/links/:id
 //   POST /api/admin/enrollment/codes · POST /api/admin/enrollment/codes/:id/(revoke|restore)
+//   GET  /api/admin/communities     → rows with numbers      POST /api/admin/communities ← { code, partnerName, bioEn, bioFr }
+//   PUT  /api/admin/communities/:code ← { partnerName?, bioEn?, bioFr?, status? }
+//   PUT  /api/admin/communities/:code/photo ← image body · DELETE /api/admin/communities/:code/photo
+//   POST /api/admin/learners/:id/community ← { code | null }   (Owner; ADR 0010)
 //   POST /api/admin/audit/:id/undo
 //   GET  /api/admin/curriculum      → LessonStats[]         GET /api/admin/curriculum/:lesson → detail
 //   POST /api/admin/curriculum/:lesson/(hide|unhide|notes)
@@ -26,6 +30,7 @@ import { audit, auditPage } from "./audit";
 import { ownerEmails, roleOf, type AuthEnv, type Identity } from "./auth";
 import { backfill } from "./events";
 import { createInviteCode, createInviteLink, listEnrollment } from "./enroll";
+import { createCommunity, getCommunity, listCommunities, MAX_PHOTO_BYTES, setLearnerCommunity, setPhoto, updateCommunity } from "./communities";
 import { curriculumSummary, LESSON_ID, lessonDetail, waitingCount } from "./curriculum";
 import {
   cancelDeletion,
@@ -125,6 +130,7 @@ export async function adminRoute(request: Request, env: SettingsEnv, who: Identi
   if (rest[0] === "curriculum") return curriculumRoute(request, env, staff, rest.slice(1), need);
   if (rest[0] === "learners") return learnersRoute(request, env, staff, rest.slice(1), url, need);
   if (rest[0] === "settings") return settingsRoute(request, env, staff, rest.slice(1), need);
+  if (rest[0] === "communities") return communitiesRoute(request, env, staff, rest.slice(1), need);
   if (rest[0] === "enrollment") return enrollmentRoute(request, env, staff, rest.slice(1), url, need);
   if (rest[0] === "audit" && rest.length === 3 && rest[2] === "undo" && method === "POST") return undo(request, env, staff, Number(rest[1]), url, need);
   return fail(404, "invalid_argument", "No such route.");
@@ -275,6 +281,16 @@ async function learnersRoute(request: Request, env: AuthEnv, staff: Staff, rest:
       await log("learner.delete_scheduled", { deleteAfter: null, suspended: target!.suspendedAt != null }, { deleteAfter: after });
       return json({ deleteAfter: after });
     }
+    case "community": {
+      // ADR 0010: only the Owner changes a Learner's Community, and it's audited.
+      const denied = need("communities.manage") ?? targetBlock(staff, target);
+      if (denied) return denied;
+      const code = b.code === null || b.code === "" ? null : String(b.code ?? "").toLowerCase();
+      const r = await setLearnerCommunity(env.DB, id, code);
+      if (typeof r === "string") return fail(400, "invalid_argument", r);
+      if (r.before !== r.after) await log("learner.community", { community: r.before }, { community: r.after });
+      return json({ ok: true });
+    }
     case "cancel-delete": {
       const denied = need("learners.delete") ?? targetBlock(staff, target);
       if (denied) return denied;
@@ -282,6 +298,44 @@ async function learnersRoute(request: Request, env: AuthEnv, staff: Staff, rest:
       await log("learner.delete_cancelled", { deleteAfter: target!.deleteAfter }, { deleteAfter: null });
       return json({ ok: true });
     }
+  }
+  return fail(404, "invalid_argument", "No such route.");
+}
+
+async function communitiesRoute(request: Request, env: SettingsEnv, staff: Staff, rest: string[], need: Need): Promise<Response> {
+  const method = request.method;
+  if (rest.length === 0 && method === "GET") return need("communities.view") ?? json(await listCommunities(env.DB));
+  const denied = need("communities.manage");
+  if (denied) return denied;
+  const log = (action: string, code: string, before: unknown, after: unknown) =>
+    audit(env.DB, staff.who, staff.role, { action, entity: "community", entityId: code, before, after });
+  if (rest.length === 0 && method === "POST") {
+    const made = await createCommunity(env.DB, await body(request));
+    if (typeof made === "string") return fail(400, "invalid_argument", made);
+    await log("community.create", made.code, null, made);
+    return json(made);
+  }
+  const code = rest[0];
+  if (rest.length === 1 && method === "PUT") {
+    const r = await updateCommunity(env.DB, code, await body(request));
+    if (r === null) return fail(404, "invalid_argument", "No such Community.");
+    if (typeof r === "string") return fail(400, "invalid_argument", r);
+    await log(r.before.status !== r.after.status ? `community.${r.after.status === "paused" ? "pause" : "resume"}` : "community.update", code, r.before, r.after);
+    return json(r.after);
+  }
+  if (rest.length === 2 && rest[1] === "photo" && (method === "PUT" || method === "DELETE")) {
+    const before = await getCommunity(env.DB, code);
+    if (!before) return fail(404, "invalid_argument", "No such Community.");
+    if (!env.FILES) return fail(503, "unavailable", "File storage isn't set up.");
+    let bytes: Uint8Array | null = null;
+    if (method === "PUT") {
+      if (Number(request.headers.get("content-length") ?? "0") > MAX_PHOTO_BYTES) return fail(413, "invalid_argument", "Photos up to 1 MB.");
+      bytes = new Uint8Array(await request.arrayBuffer());
+    }
+    const err = await setPhoto(env.DB, env.FILES, code, bytes);
+    if (err) return fail(400, "invalid_argument", err);
+    await log("community.photo", code, { hasPhoto: before.hasPhoto }, { hasPhoto: bytes !== null });
+    return json({ ok: true });
   }
   return fail(404, "invalid_argument", "No such route.");
 }

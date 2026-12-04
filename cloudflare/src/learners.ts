@@ -20,6 +20,8 @@ export interface Account {
   fullAccess: boolean;
   deleteAfter: number | null;
   joinedVia: string | null;
+  /** Code of the Community the Learner joined through (ADR 0010), or null. */
+  community: string | null;
   isOwner: boolean;
 }
 
@@ -36,11 +38,12 @@ function account(r: Record<string, unknown>, owners: string[]): Account {
     fullAccess: Boolean(r.fullAccess),
     deleteAfter: r.deleteAfter == null ? null : Number(r.deleteAfter),
     joinedVia: (r.joinedVia as string | null) ?? null,
+    community: (r.community as string | null) ?? null,
     isOwner: owners.includes(String(r.email).toLowerCase()),
   };
 }
 
-const COLUMNS = 'id, name, email, role, "createdAt", "suspendedAt", "fullAccess", "deleteAfter", "joinedVia"';
+const COLUMNS = 'id, name, email, role, "createdAt", "suspendedAt", "fullAccess", "deleteAfter", "joinedVia", "community"';
 
 export async function getAccount(env: AuthEnv, id: string): Promise<Account | null> {
   const r = await env.DB.prepare(`SELECT ${COLUMNS} FROM "user" WHERE id = ?1`).bind(id).first<Record<string, unknown>>();

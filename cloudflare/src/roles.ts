@@ -25,7 +25,9 @@ export type Permission =
   | "lessons.notes"
   | "answers.read"
   | "settings.read"
-  | "settings.write";
+  | "settings.write"
+  | "communities.view"
+  | "communities.manage";
 
 const GRANTS: Record<Permission, readonly Role[]> = {
   "overview.read": ["owner", "instructor", "support"],
@@ -46,6 +48,8 @@ const GRANTS: Record<Permission, readonly Role[]> = {
   "answers.read": ["owner", "instructor"],
   "settings.read": ["owner"],
   "settings.write": ["owner"],
+  "communities.view": ["owner", "support"],
+  "communities.manage": ["owner"],
 };
 
 export function can(role: Role, p: Permission): boolean {

@@ -380,5 +380,17 @@ Seven steps, each its own commit and deploy, in this order so nothing visible br
 
 **Backlog (not this project):** study-reminder emails and a progress summary in Settings, once email sending exists; Turnstile on the invite dialog only if spam gets through.
 
+## Communities *(decided 2026-12-04; [telosgard-communities.md](telosgard-communities.md), [decisions](communities_decisions.md), [ADR 0010](adr/0010-community-attribution-through-the-invite-request.md))*
+
+Pricing and payments are deferred; this builds Partners and attribution without money.
+
+- [x] **C0: Docs.** Plan rewritten, decisions record, ADR 0010, Partner / Community / Paused in CONTEXT.md
+- [x] **C1: Database and Worker.** `communities` table (permanent code, Partner name, bio EN/FR, photo in R2, active/paused); Invite Requests tagged when `ref` is an active Community's code; the Community copied to the Learner when an account is created from an answered request; public `GET /api/communities/:code` (active only: name, bio, photo); permissions `communities.manage` (Owner) and `communities.view` (Owner, Support)
+- [ ] **C2: Dashboard.** Communities section (create, edit, pause, numbers per Community); Invite Requests show and filter by Community; Owner can change a Learner's Community (audited)
+- [ ] **C3: Landing page.** Partner banner for `?ref=<code>` (both languages); footer line "Trader with a community? Email contact@telosgard.com."
+- [ ] **C4: App.** Settings → "You joined through [Partner]'s community."
+- [ ] **C5: Legal drafts.** `docs/legal/partner.en.md` / `partner.fr.md` for review; Community paragraph in the privacy notice drafts
+- [ ] ⓞ **C6: Pilot** with the trader who validated the course
+
 ## Open items
 1. The Learner's live journal check for Phase 7 (a real verdict and a dispute). Test entries can now be deleted: "Delete this entry" on any entry for 24 hours after logging (two-step, permanent); if that empties the latest open Readiness Run, the run is removed too (added 2026-11-11, Artifact version 17).

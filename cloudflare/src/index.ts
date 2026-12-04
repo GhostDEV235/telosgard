@@ -15,6 +15,8 @@
 //   GET    /api/files/:id          → the image, to its owner only
 //   POST   /api/claude/(json|text) ← { prompt, tier } → { value } | { text, truncated }
 //   POST   /api/password-reset     ← { token, password }   (signed out: a one-time link from staff)
+//   GET    /api/communities/:code  → { code, partnerName, bioEn, bioFr, photo }   (public; active Communities only)
+//   GET    /api/communities/:code/photo → the Partner's photo   (public)
 //   POST   /api/invite-requests    ← { email, level, news, lang, ref, website, elapsedMs }   (public: an Invite Request)
 //   POST   /api/account/delete     ← { password }  Account Deletion by the Learner (ADR 0008)
 //
@@ -37,6 +39,7 @@ import { claudeLimits, currentDisclaimer, maintenance, writeSetting, type Settin
 import { APP_PATH } from "./lesson-ids";
 import { purgeOldInviteRequests, submitInviteRequest } from "./invite-requests";
 import { sendInviteAlert } from "./alerts";
+import { learnerCommunity, photoResponse, publicCommunity } from "./communities";
 
 export interface Env extends SettingsEnv {
   FILES: R2Bucket;
@@ -114,6 +117,15 @@ async function route(request: Request, env: Env, url: URL, makeClient: ClientFac
     return json({ ok: true });
   }
 
+  // A Partner's banner on the landing page (ADR 0010): public, active Communities only.
+  if (path[0] === "communities" && path.length === 2 && method === "GET") {
+    const c = await publicCommunity(env.DB, path[1]);
+    return c ? json(c) : fail(404, "not_found", "No such Community.");
+  }
+  if (path[0] === "communities" && path.length === 3 && path[2] === "photo" && method === "GET") {
+    return (await photoResponse(env.DB, env.FILES, path[1])) ?? fail(404, "not_found", "No such photo.");
+  }
+
   if (path[0] === "invite-requests" && path.length === 1 && method === "POST") {
     const r = await submitInviteRequest(env.DB, await request.json().catch(() => null), request.headers.get("cf-connecting-ip"), env.INVITE_REQUESTS_OPEN === "true");
     if (r.ok && r.stored) {
@@ -131,7 +143,7 @@ async function route(request: Request, env: Env, url: URL, makeClient: ClientFac
     const m = await maintenance(env.DB);
     const disclaimer = await currentDisclaimer(env.DB);
     const shared = { maintenance: m.on ? { messageEn: m.messageEn, messageFr: m.messageFr, since: m.since } : null, disclaimer };
-    return json(who ? { signedIn: true, userId: who.userId, email: who.email ?? null, isOwner: isOwner(env, who), fullAccess: hasFullAccess(env, who), staff: isStaff(roleOf(env, who)), hidden: await hiddenLessons(env.DB), ...shared } : { signedIn: false, ...shared });
+    return json(who ? { signedIn: true, userId: who.userId, email: who.email ?? null, isOwner: isOwner(env, who), fullAccess: hasFullAccess(env, who), staff: isStaff(roleOf(env, who)), hidden: await hiddenLessons(env.DB), community: await learnerCommunity(env.DB, who.userId), ...shared } : { signedIn: false, ...shared });
   }
   if (!who) return fail(401, "not_granted", "Sign in to use Telosgard.");
 

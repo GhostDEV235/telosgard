@@ -36,8 +36,11 @@ export async function submitInviteRequest(db: D1Database, raw: unknown, ip: stri
   const news = b.news === true ? 1 : 0;
 
   if (ip && !(await withinRate(db, ip, now))) return { ok: true, stored: null };
+  // Tagged with a Community only when the ref is an active Community's code (ADR 0010).
   const r = await db
-    .prepare("INSERT OR IGNORE INTO invite_requests (id, email, level, news, lang, ref, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")
+    .prepare(
+      "INSERT OR IGNORE INTO invite_requests (id, email, level, news, lang, ref, created_at, community) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, (SELECT code FROM communities WHERE code = lower(?6) AND status = 'active'))",
+    )
     .bind(crypto.randomUUID(), email, level, news, lang, ref, now)
     .run();
   return { ok: true, stored: r.meta.changes ? { level, lang } : null };
@@ -63,15 +66,16 @@ export interface InviteRequestRow {
   news: boolean;
   lang: string;
   ref: string | null;
+  community: string | null;
   createdAt: number;
   answeredAt: number | null;
 }
 
 export async function listInviteRequests(db: D1Database): Promise<InviteRequestRow[]> {
   const { results } = await db
-    .prepare("SELECT id, email, level, news, lang, ref, created_at, answered_at FROM invite_requests ORDER BY created_at DESC LIMIT 1000")
-    .all<{ id: string; email: string; level: string; news: number; lang: string; ref: string | null; created_at: number; answered_at: number | null }>();
-  return results.map((r) => ({ id: r.id, email: r.email, level: r.level, news: r.news === 1, lang: r.lang, ref: r.ref, createdAt: r.created_at, answeredAt: r.answered_at }));
+    .prepare("SELECT id, email, level, news, lang, ref, community, created_at, answered_at FROM invite_requests ORDER BY created_at DESC LIMIT 1000")
+    .all<{ id: string; email: string; level: string; news: number; lang: string; ref: string | null; community: string | null; created_at: number; answered_at: number | null }>();
+  return results.map((r) => ({ id: r.id, email: r.email, level: r.level, news: r.news === 1, lang: r.lang, ref: r.ref, community: r.community, createdAt: r.created_at, answeredAt: r.answered_at }));
 }
 
 /** Creates an Invite Link for a request and marks it answered. Null if there's no such request. */

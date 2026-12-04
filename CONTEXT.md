@@ -203,6 +203,16 @@ _Avoid_: waitlist entry, seat reservation, cohort sign-up
 Someone on the public landing page who has no account. Becomes a **Learner** by using an **Invite Link** or **Invite Code**.
 _Avoid_: lead, prospect, user
 
+**Partner**:
+One trader (a person, never a group) who has an agreement with Telosgard to bring **Learners** to it. Has exactly one **Community**. A group takes part through one representative as its Partner.
+_Avoid_: affiliate, influencer, creator
+
+**Community**:
+A **Partner**'s audience as it appears on Telosgard: its page, its link, and the **Learners** who joined through it. Always has exactly one Partner.
+A **Learner** belongs to at most one Community: the one their **Invite Request** came through, fixed when the account is created. Only the **Owner** changes it afterwards. The Learner can see which Community they joined through.
+A **Paused** Community no longer shows its banner or tags new **Invite Requests**; its existing Learners keep it. A Community with Learners is paused, never deleted.
+_Avoid_: group, space, server
+
 **Password-Reset Link**:
 A one-time link the **Owner** or **Support** makes for a **Learner** who forgot their password, valid for 24 hours. Using it sets a new password and signs the account out everywhere.
 _Avoid_: reset email (Telosgard sends no email yet)

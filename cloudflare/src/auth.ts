@@ -8,6 +8,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { twoFactor } from "better-auth/plugins";
 import { recordEvents } from "./events";
 import { INVITE_DAYS as DAYS, spendInvite, usableInvite } from "./enroll";
+import { attributeSignUp } from "./communities";
 import { storedRole, type Role } from "./roles";
 
 export interface AuthEnv {
@@ -123,6 +124,8 @@ export function makeAuth(env: AuthEnv, origin: string) {
             const token = ctx?.headers?.get(INVITE_HEADER);
             const via = token ? await spendInvite(env.DB, token, user.id) : ownerEmails(env).includes(user.email.toLowerCase()) ? "owner" : null;
             if (via) await env.DB.prepare('UPDATE "user" SET "joinedVia" = ?1 WHERE id = ?2').bind(via, user.id).run();
+            // A link answering a Community-tagged Invite Request makes this Learner that Community's (ADR 0010).
+            if (via?.startsWith("link:")) await attributeSignUp(env.DB, user.id, via.slice("link:".length));
             await recordEvents(env.DB, user.id, [{ type: "signed_up", data: via ? { via } : {}, at: Date.now() }]);
           },
         },
