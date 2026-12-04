@@ -203,3 +203,15 @@ h3 { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.01
   .sheet-in { animation: none; }
   .pill { transition: none; }
 }
+
+/* A Partner's banner for ?ref=<code> (docs/telosgard-communities.md). Hidden unless the code is an
+   active Community; the Partner's text is set by landing.js as text. */
+.partner { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 28px; padding: 16px; border-radius: 16px; background: var(--color-surface); box-shadow: var(--shadow-card, 0 1px 2px rgb(0 0 0 / .08)); max-width: 560px; }
+.partner-photo { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.partner-text { min-width: 0; display: grid; gap: 2px; }
+.partner-name { font-family: var(--font-display); font-size: 22px; line-height: 1.2; }
+.partner-bio { font-size: 15px; line-height: 1.5; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.partner-join { font-size: 15px; font-weight: 600; margin-top: 6px; }
+.partner-note { font-size: 13px; line-height: 1.5; color: var(--color-text-muted); margin-top: 4px; }
+.invite-join { margin-top: 16px; }
+.foot-note { font-size: 14px; color: var(--color-text-muted); max-width: 30ch; }

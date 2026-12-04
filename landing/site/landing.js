@@ -39,6 +39,29 @@
   var ref = new URLSearchParams(location.search).get("ref");
   if (ref && /^[\w.-]{1,40}$/.test(ref)) session.set("gs-ref", ref);
 
+  // A Partner's link (?ref=<code>): if the code is an active Community, show the Partner's banner.
+  // Unknown or paused codes answer 404 and the page stays as it is. Their text goes in as text.
+  var partner = document.querySelector(".partner");
+  var partnerRef = session.get("gs-ref");
+  if (partner && partnerRef) {
+    fetch("/api/communities/" + encodeURIComponent(partnerRef), { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (c) {
+        if (!c || !c.partnerName) return;
+        var bio = lang === "fr" && c.bioFr ? c.bioFr : c.bioEn;
+        var joining = partner.getAttribute("data-joining").split("{name}").join(c.partnerName);
+        partner.querySelector(".partner-name").textContent = c.partnerName;
+        var bioEl = partner.querySelector(".partner-bio");
+        bioEl.textContent = bio || "";
+        bioEl.hidden = !bio;
+        document.querySelectorAll(".partner-join").forEach(function (el) { el.textContent = joining; el.hidden = false; });
+        var img = partner.querySelector(".partner-photo");
+        if (c.photo && /^\/api\/communities\//.test(c.photo)) { img.src = c.photo; img.hidden = false; }
+        partner.hidden = false;
+      })
+      .catch(function () {});
+  }
+
   // Signed-in Learners see "Resume lesson" (LP-10).
   fetch("/api/me", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
     if (!me || !me.signedIn) return;

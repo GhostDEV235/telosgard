@@ -144,7 +144,15 @@ def page(t, data):
     else:
         form = (f'<div class="closed"><p class="done-title">{e(inv["closed_title"])}</p>'
                 f'<p>{e(inv["closed_text"])} <a href="/app/">{e(inv["closed_link"])}</a></p></div>')
-    invite_body = f'<p class="eyebrow">{e(inv["eyebrow"])}</p><h2>{e(inv["title"])}</h2><p class="lead">{e(inv["lead"])}</p>{form}'
+    # A Partner's banner (docs/telosgard-communities.md): filled by landing.js for an active
+    # Community's ?ref=, with the Partner's own text set as text, never as HTML.
+    p = t["partner"]
+    partner_banner = (
+        f'<aside class="partner" hidden aria-label="{e(p["label"])}" data-joining="{e(p["joining"])}">'
+        '<img class="partner-photo" alt="" width="56" height="56" hidden>'
+        f'<div class="partner-text"><p class="eyebrow">{e(p["label"])}</p><p class="partner-name"></p><p class="partner-bio"></p>'
+        f'<p class="partner-join"></p><p class="partner-note">{e(p["note"])}</p></div></aside>')
+    invite_body = f'<p class="eyebrow">{e(inv["eyebrow"])}</p><h2>{e(inv["title"])}</h2><p class="lead">{e(inv["lead"])}</p><p class="partner-join invite-join" hidden></p>{form}'
 
     f = t["footer"]
     legal_col = ("".join(f'<li><a href="{legal[k]}">{e(f[k])}</a></li>' for k in ("privacy", "terms", "risk"))
@@ -216,6 +224,7 @@ def page(t, data):
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
+      {partner_banner}
       <p class="eyebrow">{e(h["eyebrow"])}</p>
       <h1>{e(h["title"])} <em>{e(h["accent"])}</em></h1>
       <p class="lead">{e(h["lead"])}</p>
@@ -296,7 +305,7 @@ def page(t, data):
       <div><h2>{e(f["product"])}</h2><ul><li><a href="#how">{e(n["how"])}</a></li><li><a href="#curriculum">{e(n["curriculum"])}</a></li><li><a href="#faq">{e(n["faq"])}</a></li><li><a href="/app/" data-signin>{e(n["sign_in"])}</a></li></ul></div>
       <div><h2>{e(f["company"])}</h2><ul><li><a href="#about">{e(n["about"])}</a></li><li><a href="{other}" data-lang-to="{"en" if fr else "fr"}">{e(t["other_lang_label"])}</a></li></ul></div>
       <div><h2>{e(f["legal"])}</h2><ul>{legal_col}</ul></div>
-      <div><h2>{e(f["contact"])}</h2><ul><li><span class="select">{e(f["email"])}</span></li></ul></div>
+      <div><h2>{e(f["contact"])}</h2><ul><li><span class="select">{e(f["email"])}</span></li><li class="foot-note">{e(f["partner"])}</li></ul></div>
     </div>
     <p class="notice">{e(f["notice"])}</p>
     <p class="fine">{e(f["copyright"])}</p>

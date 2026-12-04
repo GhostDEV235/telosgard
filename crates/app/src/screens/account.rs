@@ -277,6 +277,9 @@ pub fn AccountSection() -> impl IntoView {
                 <hr class="my-5 border-line/30" />
                 <p class="text-eyebrow text-eyebrow-ink">{t("Account", "Compte")}</p>
                 <p class="mt-1 text-callout">{ts(format!("Signed in as {}", email.clone().unwrap_or_default()), format!("Compte : {}", email.clone().unwrap_or_default()))}</p>
+                {move || store.community.get().map(|name| view! {
+                    <p class="mt-1 text-footnote text-text-muted">{ts(format!("You joined through {name}’s community."), format!("Tu as rejoint Telosgard par la communauté de {name}."))}</p>
+                })}
                 {owner.then(|| view! {
                     <div class="mt-4">
                         <button type="button" class=PILL_GHOST disabled=move || busy.get() on:click=make_invite>{t("Invite a tester", "Inviter une personne testeuse")}</button>

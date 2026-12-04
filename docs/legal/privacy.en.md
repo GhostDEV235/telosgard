@@ -11,6 +11,7 @@ This notice explains what personal data Telosgard collects, why, who else handle
 **If you request an invite (no account yet)**
 - Your email address and the experience level you choose.
 - If you tick the optional box, your agreement to receive occasional product news.
+- If you arrived through a Partner's link, which Partner's Community it was.
 
 **If you have an account**
 - **Account details:** your name, email address and a password, which we store only as a one-way hash (we can't read it).
@@ -18,6 +19,7 @@ This notice explains what personal data Telosgard collects, why, who else handle
 - **Your learning:** lesson progress, quiz answers and scores, Explain-Back answers (your own words) and their grades, drill results, and questions you ask Professor Aurel about a lesson step.
 - **Your practice trading records:** trading plans, pre-session checklists, journal entries (prices, sizes, notes, the emotion you tag), weekly reviews and any chart screenshots you upload.
 - **Settings:** theme, language, and when you accepted the disclaimer.
+- **Community:** if you joined through a Partner's link, which Partner's Community. You can see it in Settings.
 - **Usage records:** the time and type of each Professor Aurel request and its size in tokens, and events such as "lesson passed", used to run the service and see where the course is hard.
 
 **Staff accounts** additionally store a two-factor authentication secret and backup codes.
@@ -33,6 +35,7 @@ We don't collect payment details, government IDs, trading-account logins or your
 | Grade Explain-Backs and answer questions with Professor Aurel | The text you write, the lesson it's about | Performing our agreement with you |
 | Keep accounts secure: sign-in limits, sessions, two-factor codes | IP address, user agent, session token | Our legitimate interest in security (Art. 6(1)(f)) |
 | Improve the course: which lessons and questions are hard | Usage records, quiz and grade statistics | Our legitimate interest in improving teaching |
+| Know which Partners bring Learners, and tell each Partner their totals | Your Community | Our legitimate interest in running partnerships (Art. 6(1)(f)) |
 | Product news, only if you opted in | Email | Your consent (Art. 6(1)(a)); withdraw any time |
 | Meet legal obligations and defend claims | What's relevant | Legal obligation / legitimate interest |
 
@@ -42,7 +45,8 @@ We don't sell personal data, don't use it for advertising and don't make decisio
 
 - **Cloudflare, Inc.** hosts the app, its database and file storage (screenshots). Data may be processed in Cloudflare's network worldwide.
 - **Anthropic, PBC** provides the Claude model behind Professor Aurel. When you submit an Explain-Back, ask about a step or have a plan verdict made, the text you wrote and the relevant lesson content are sent to Anthropic to produce the reply. Under Anthropic's commercial terms this data isn't used to train its models; Anthropic may keep it for a limited period for safety and abuse monitoring. [VERIFY current retention period.]
-- **Google LLC** serves the web fonts. Loading a page sends your IP address to Google's font servers. [See REVIEW.md: we recommend self-hosting fonts before launch, which removes this.]
+
+**Partners** are traders who share Telosgard with their audience. They have no access to Telosgard and never see who you are or how you're doing. We may tell a Partner how many people asked for an invite or joined through their link, and how far they've got in total: counts only, never names, emails or anyone's own progress.
 
 Links to YouTube videos open YouTube's own site; YouTube's privacy policy applies there. We don't embed YouTube players.
 

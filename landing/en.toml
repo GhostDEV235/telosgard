@@ -158,6 +158,12 @@ closed_title = "Invite requests open soon."
 closed_text = "Already have an invite or an account?"
 closed_link = "Sign in"
 
+[partner]
+# The banner for a Partner's link, ?ref=<code> (docs/telosgard-communities.md). {name} is the Partner's name.
+label = "Partner"
+joining = "You're joining through {name}'s community."
+note = "Partners share Telosgard with their community. The course is the same for everyone, and it never gives trade signals."
+
 [footer]
 product = "Product"
 company = "Company"
@@ -170,3 +176,4 @@ legal_soon = "Legal pages coming soon."
 notice = "Education, not financial advice. Trading CFDs carries a high risk of losing money."
 copyright = "© Telosgard Ventures LLC."
 email = "contact@telosgard.com"
+partner = "Trader with a community? Email contact@telosgard.com."

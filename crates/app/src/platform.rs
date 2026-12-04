@@ -140,6 +140,9 @@ pub struct Caps {
     /// The current Disclaimer version and text (D3). None offline: the built-in text is version 1.
     #[serde(default)]
     pub disclaimer: Option<ServerDisclaimer>,
+    /// The Partner whose Community this Learner joined through (ADR 0010), if any.
+    #[serde(default)]
+    pub community: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]

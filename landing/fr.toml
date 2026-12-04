@@ -157,6 +157,12 @@ closed_title = "Les demandes d’invitation ouvrent bientôt."
 closed_text = "Tu as déjà une invitation ou un compte ?"
 closed_link = "Se connecter"
 
+[partner]
+# Le bandeau du lien d’un partenaire, ?ref=<code>. {name} est le nom du partenaire.
+label = "Partenaire"
+joining = "Tu rejoins Telosgard par la communauté de {name}."
+note = "Les partenaires font connaître Telosgard à leur communauté. Le cours est le même pour tout le monde, et il ne donne jamais de signaux de trading."
+
 [footer]
 product = "Produit"
 company = "Société"
@@ -169,3 +175,4 @@ legal_soon = "Pages légales bientôt disponibles."
 notice = "Formation, pas de conseil financier. Trader des CFD comporte un risque élevé de perdre de l’argent."
 copyright = "© Telosgard Ventures LLC."
 email = "contact@telosgard.com"
+partner = "Tu animes une communauté de traders ? Écris à contact@telosgard.com."

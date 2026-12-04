@@ -284,11 +284,13 @@ pub struct Store {
     qrec_dirty: RwSignal<BTreeSet<u8>>,
     /// The signed-in account: (email, is owner). None when signed out or not yet known.
     pub account: RwSignal<Option<(Option<String>, bool)>>,
+    /// The Partner's name, when the Learner joined through their Community (shown in Settings).
+    pub community: RwSignal<Option<String>>,
 }
 
 impl Store {
     pub fn new(toasts: Toasts) -> Store {
-        Store { toasts, state: RwSignal::new(SaveState::Connecting), profile: RwSignal::new(None), drills: RwSignal::new(Default::default()), qrecs: RwSignal::new(Default::default()), qrec_dirty: RwSignal::new(Default::default()), account: RwSignal::new(None) }
+        Store { toasts, state: RwSignal::new(SaveState::Connecting), profile: RwSignal::new(None), drills: RwSignal::new(Default::default()), qrecs: RwSignal::new(Default::default()), qrec_dirty: RwSignal::new(Default::default()), account: RwSignal::new(None), community: RwSignal::new(None) }
     }
 
     fn enabled(&self) -> bool {
@@ -322,6 +324,7 @@ impl Store {
             }
             if caps.signed_in {
                 self.account.set(Some((caps.email.clone(), caps.owner)));
+                self.community.set(caps.community.clone());
                 progress.full_access.set(caps.full_access);
                 progress.staff.set(caps.staff);
                 progress.hidden.set(caps.hidden.iter().filter_map(|d| LessonId::from_doc_id(d)).collect());

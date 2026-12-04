@@ -11,6 +11,7 @@ Cette politique explique quelles données personnelles Telosgard collecte, pourq
 **Si tu demandes une invitation (sans compte)**
 - Ton adresse e-mail et le niveau d’expérience que tu choisis.
 - Si tu coches la case facultative, ton accord pour recevoir de temps en temps des nouvelles du produit.
+- Si ta demande passe par le lien d’un partenaire, la communauté de ce partenaire.
 
 **Si tu as un compte**
 - **Identifiants :** ton nom, ton adresse e-mail et un mot de passe, que nous ne conservons que sous forme de hachage irréversible (nous ne pouvons pas le lire).
@@ -18,6 +19,7 @@ Cette politique explique quelles données personnelles Telosgard collecte, pourq
 - **Ton apprentissage :** ta progression, tes réponses et scores aux quiz, tes réponses « Explique-le » (tes propres mots) et leurs évaluations, tes résultats d’exercices et les questions que tu poses au Professeur Aurel sur une partie de leçon.
 - **Tes données de pratique :** plans de trading, checklists avant la séance, entrées du journal (prix, tailles, notes, émotion notée), bilans de la semaine et captures de graphiques que tu ajoutes.
 - **Réglages :** thème, langue, et date d’acceptation de l’avertissement.
+- **Communauté :** si tu as rejoint Telosgard par le lien d’un partenaire, la communauté de ce partenaire. Tu la vois dans les Réglages.
 - **Données d’usage :** l’heure et le type de chaque demande au Professeur Aurel et sa taille en jetons, et des événements comme « leçon réussie », pour faire fonctionner le service et voir où le cours est difficile.
 
 Les **comptes de l’équipe** conservent en plus un secret de double authentification et des codes de secours.
@@ -33,6 +35,7 @@ Nous ne collectons ni coordonnées bancaires, ni pièce d’identité, ni identi
 | Évaluer tes « Explique-le » et répondre à tes questions avec le Professeur Aurel | Le texte que tu écris, la leçon concernée | Exécution de notre contrat avec toi |
 | Protéger les comptes : limites de connexion, sessions, codes de double authentification | Adresse IP, user agent, jeton de session | Notre intérêt légitime à la sécurité (art. 6(1)(f)) |
 | Améliorer le cours : quelles leçons et questions posent problème | Données d’usage, statistiques de quiz et d’évaluations | Notre intérêt légitime à mieux enseigner |
+| Savoir quels partenaires amènent des apprenants, et donner à chacun ses totaux | Ta communauté | Notre intérêt légitime à gérer nos partenariats (art. 6(1)(f)) |
 | Nouvelles du produit, seulement si tu as accepté | E-mail | Ton consentement (art. 6(1)(a)), retirable à tout moment |
 | Respecter la loi et nous défendre en justice | Ce qui est pertinent | Obligation légale / intérêt légitime |
 
@@ -42,7 +45,8 @@ Nous ne vendons pas de données personnelles, ne les utilisons pas pour la publi
 
 - **Cloudflare, Inc.** héberge l’application, sa base de données et le stockage des fichiers (captures). Les données peuvent être traitées dans le réseau mondial de Cloudflare.
 - **Anthropic, PBC** fournit le modèle Claude derrière le Professeur Aurel. Quand tu envoies un « Explique-le », poses une question sur une partie ou demandes un verdict sur ton plan, le texte que tu as écrit et le contenu de la leçon concernée sont envoyés à Anthropic pour produire la réponse. Selon les conditions commerciales d’Anthropic, ces données ne servent pas à entraîner ses modèles ; Anthropic peut les conserver un temps limité pour la sécurité et la lutte contre les abus. [À VÉRIFIER : durée de conservation actuelle.]
-- **Google LLC** fournit les polices de caractères. Charger une page envoie ton adresse IP aux serveurs de polices de Google. [Voir REVIEW.md : nous recommandons d’héberger les polices nous-mêmes avant le lancement, ce qui supprime ce transfert.]
+
+Les **partenaires** sont des traders qui font connaître Telosgard à leur public. Ils n’ont aucun accès à Telosgard et ne voient jamais qui tu es ni où tu en es. Nous pouvons indiquer à un partenaire combien de personnes ont demandé une invitation ou rejoint Telosgard par son lien, et leur progression au total : des chiffres uniquement, jamais de noms, d’e-mails ni la progression d’une personne.
 
 Les liens vers des vidéos YouTube ouvrent le site de YouTube ; c’est la politique de confidentialité de YouTube qui s’y applique. Nous n’intégrons pas de lecteur YouTube.
 
