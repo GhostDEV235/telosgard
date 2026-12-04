@@ -10,6 +10,8 @@ extern "C" {
     async fn js_call(method: &str, path: &str, body: Option<String>, code: Option<String>) -> JsValue;
     #[wasm_bindgen(js_name = copyText)]
     async fn js_copy(text: &str) -> JsValue;
+    #[wasm_bindgen(js_name = upload)]
+    async fn js_upload(path: &str, file: JsValue) -> JsValue;
 }
 
 #[derive(Debug, Clone)]
@@ -58,6 +60,15 @@ pub async fn get(path: &str) -> Resp {
 
 pub async fn post(path: &str, body: Value) -> Resp {
     call("POST", path, Some(body)).await
+}
+
+/// PUTs a chosen file (a `File` from an `<input type="file">`) as the raw body.
+pub async fn upload(path: &str, file: JsValue) -> Resp {
+    let raw = js_upload(path, file).await.as_string().unwrap_or_default();
+    let outer: Value = serde_json::from_str(&raw).unwrap_or(Value::Null);
+    let status = outer.get("status").and_then(Value::as_u64).unwrap_or(0) as u16;
+    let text = outer.get("body").and_then(Value::as_str).unwrap_or("");
+    Resp { status, body: serde_json::from_str(text).unwrap_or(Value::Null) }
 }
 
 pub async fn copy(text: &str) -> bool {

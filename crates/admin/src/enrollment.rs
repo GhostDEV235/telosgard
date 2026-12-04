@@ -43,6 +43,9 @@ struct Request {
     lang: String,
     #[serde(rename = "ref")]
     source: Option<String>,
+    /// The Community the request came through (an active Community's code), if any (ADR 0010).
+    #[serde(default)]
+    community: Option<String>,
     created_at: f64,
     answered_at: Option<f64>,
 }
@@ -113,6 +116,8 @@ pub fn Enrollment() -> impl IntoView {
     };
     reload_requests();
     let selected = RwSignal::new(Vec::<String>::new());
+    // Filter by Community: "" all, "-" none, otherwise a code.
+    let filter = RwSignal::new(String::new());
     let answered = RwSignal::new(None::<(String, String)>); // (request id, link)
     let answer = move |id: String| {
         spawn_local(async move {
@@ -223,7 +228,27 @@ pub fn Enrollment() -> impl IntoView {
             </div>
             <p class="mt-2 text-footnote text-text-muted">"From the landing page. Create invite makes a single-use Invite Link; send it to the person yourself. Answered requests are deleted after 12 months."</p>
             {move || {
-                let rs = requests.get().unwrap_or_default();
+                let mut codes: Vec<String> = requests.get().unwrap_or_default().into_iter().filter_map(|r| r.community).collect();
+                codes.sort();
+                codes.dedup();
+                (!codes.is_empty()).then(|| view! {
+                    <label class="mt-3 flex flex-wrap items-center gap-2 text-callout font-semibold">
+                        "Community"
+                        <select class="min-h-11 rounded-field border border-line bg-surface px-3 text-body font-normal text-text" on:change=move |ev| filter.set(event_target_value(&ev))>
+                            <option value="" selected=move || filter.get().is_empty()>"All requests"</option>
+                            <option value="-" selected=move || filter.get() == "-">"No Community"</option>
+                            {codes.into_iter().map(|c| { let v = c.clone(); let v2 = c.clone(); view! { <option value=v selected=move || filter.get() == v2>{c}</option> } }).collect_view()}
+                        </select>
+                    </label>
+                })
+            }}
+            {move || {
+                let f = filter.get();
+                let rs: Vec<Request> = requests.get().unwrap_or_default().into_iter().filter(|r| match f.as_str() {
+                    "" => true,
+                    "-" => r.community.is_none(),
+                    c => r.community.as_deref() == Some(c),
+                }).collect();
                 if rs.is_empty() {
                     view! { <p class="mt-4 text-callout text-text-muted">"No requests yet."</p> }.into_any()
                 } else {
@@ -235,8 +260,12 @@ pub fn Enrollment() -> impl IntoView {
                                 let id_chk = r.id.clone();
                                 let id_link = r.id.clone();
                                 let email = r.email.clone();
-                                let meta = format!("{} · {} · {}{}{}", level_label(&r.level), if r.lang == "fr" { "French" } else { "English" }, api::date(r.created_at),
-                                    r.source.as_ref().map(|s| format!(" · ref {s}")).unwrap_or_default(), if r.news { " · wants news" } else { "" });
+                                let from = match (&r.community, &r.source) {
+                                    (Some(c), _) => format!(" · Community {c}"),
+                                    (None, Some(s)) => format!(" · ref {s}"),
+                                    _ => String::new(),
+                                };
+                                let meta = format!("{} · {} · {}{}{}", level_label(&r.level), if r.lang == "fr" { "French" } else { "English" }, api::date(r.created_at), from, if r.news { " · wants news" } else { "" });
                                 let state = r.answered_at.map(|t| format!("Invited {}", api::date(t)));
                                 view! {
                                     <li class="py-3">

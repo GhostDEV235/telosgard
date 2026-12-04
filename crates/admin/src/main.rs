@@ -7,6 +7,7 @@ pub const APP: &str = "/app/";
 
 mod api;
 mod auth;
+mod communities;
 mod curriculum;
 mod enrollment;
 mod learners;

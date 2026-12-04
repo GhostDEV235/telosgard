@@ -14,6 +14,7 @@ pub enum Section {
     Overview,
     Learners,
     Enrollment,
+    Communities,
     Curriculum,
     Settings,
     Audit,
@@ -22,13 +23,14 @@ pub enum Section {
 }
 
 impl Section {
-    pub const NAV: [Section; 6] = [Section::Overview, Section::Learners, Section::Enrollment, Section::Curriculum, Section::Settings, Section::Audit];
+    pub const NAV: [Section; 7] = [Section::Overview, Section::Learners, Section::Enrollment, Section::Communities, Section::Curriculum, Section::Settings, Section::Audit];
 
     pub fn slug(self) -> &'static str {
         match self {
             Section::Overview => "overview",
             Section::Learners => "learners",
             Section::Enrollment => "enrollment",
+            Section::Communities => "communities",
             Section::Curriculum => "curriculum",
             Section::Settings => "settings",
             Section::Audit => "audit",
@@ -40,6 +42,7 @@ impl Section {
             Section::Overview => "Overview",
             Section::Learners => "Learners",
             Section::Enrollment => "Enrollment",
+            Section::Communities => "Communities",
             Section::Curriculum => "Curriculum",
             Section::Settings => "Settings",
             Section::Audit => "Audit log",
@@ -52,6 +55,7 @@ impl Section {
             Section::Overview => Some("overview.read"),
             Section::Learners => Some("learners.read"),
             Section::Enrollment => Some("invites.manage"),
+            Section::Communities => Some("communities.view"),
             Section::Curriculum => Some("lessons.read"),
             Section::Settings => Some("settings.read"),
             Section::Audit => Some("audit.read"),
@@ -76,6 +80,7 @@ impl Section {
             Section::Overview => "M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-4H4z",
             Section::Learners => "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.3c1.8.8 3 2.7 3 5.7",
             Section::Enrollment => "M4 6.5h16v11H4zM4 7l8 6 8-6",
+            Section::Communities => "M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M5 11.5a2.3 2.3 0 1 0 0-4.6M19 11.5a2.3 2.3 0 1 1 0-4.6M2.5 18c0-1.9 1-3.3 2.6-4M21.5 18c0-1.9-1-3.3-2.6-4",
             Section::Curriculum => "M5 4.5h10a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2zM17 8h2v11.5M8.5 9h5M8.5 12.5h5",
             Section::Settings => "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2.2.2-1.6-1.6L16.4 4.4l-3-1-1 2h-1l-1-2-3 1 .2 2.2-1.6 1.6L3.8 8l-1 3 2 1v1l-2 1 1 3 2.2-.2 1.6 1.6-.2 2.2 3 1 1-2h1l1 2 3-1-.2-2.2 1.6-1.6 2.2.2 1-3-2-1z",
             Section::Audit => "M6 3.5h9l3 3v14H6zM9 10h6M9 13.5h6M9 17h4",
@@ -136,6 +141,7 @@ pub fn Shell(me: Me) -> impl IntoView {
                     Section::Overview => view! { <pages::Overview me=me /> }.into_any(),
                     Section::Learners => view! { <crate::learners::Learners me=me selected=selected /> }.into_any(),
                     Section::Enrollment => view! { <crate::enrollment::Enrollment /> }.into_any(),
+                    Section::Communities => view! { <crate::communities::Communities me=me /> }.into_any(),
                     Section::Curriculum => view! { <crate::curriculum::Curriculum me=me selected=lesson /> }.into_any(),
                     Section::Settings => view! { <crate::settings::Settings me=me /> }.into_any(),
                     Section::Audit => view! { <pages::Audit me=me /> }.into_any(),

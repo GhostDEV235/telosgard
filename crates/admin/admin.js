@@ -25,3 +25,13 @@ export async function copyText(text) {
     return false;
   }
 }
+
+// A file chosen in an <input type="file">, sent as the raw request body (Partner photos).
+export async function upload(path, file) {
+  try {
+    const res = await fetch(path, { method: "PUT", credentials: "same-origin", headers: { "content-type": file.type || "application/octet-stream" }, body: file });
+    return JSON.stringify({ status: res.status, body: await res.text() });
+  } catch (e) {
+    return JSON.stringify({ status: 0, body: "" });
+  }
+}

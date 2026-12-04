@@ -156,6 +156,9 @@ struct Profile {
     full_access: bool,
     delete_after: Option<f64>,
     joined: String,
+    /// The Community the Learner joined through (ADR 0010).
+    #[serde(default)]
+    community: Option<String>,
     last_active: Option<f64>,
     progress: Vec<Value>,
     attempts: Vec<Value>,
@@ -250,7 +253,9 @@ fn ProfileBody(p: Profile, me: Me, note: RwSignal<Option<(bool, String)>>, refre
             <Fact label="Last active" value=p.last_active.map(api::ago).unwrap_or_else(|| "Not yet".into()) note=String::new() />
             <Fact label="Lessons passed" value=p.progress.iter().filter(|v| v.get("passedAt").is_some_and(|x| !x.is_null())).count().to_string() note=String::new() />
             <Fact label="Journal" value=format!("{} entries", p.journal_entries) note=format!("{} checklists", p.checklists) />
+            <Fact label="Community" value=p.community.clone().unwrap_or_else(|| "None".into()) note=String::new() />
         </dl>
+        {me.can("communities.manage").then(|| view! { <CommunityPicker id=id.clone() current=p.community.clone() note=note refresh=refresh /> })}
 
         <Actions id=id.clone() me=me note=note deleting=deleting suspended=p.suspended_at.is_some() full_access=p.full_access role=p.role.clone() lessons=lessons refresh=refresh />
 
@@ -324,6 +329,46 @@ fn Fact(label: &'static str, value: String, note: String) -> impl IntoView {
             <dd class="tabular text-body font-semibold">{value}</dd>
             {(!note.is_empty()).then(|| view! { <dd class="text-footnote text-text-muted">{note}</dd> })}
         </div>
+    }
+}
+
+/// Owner only (ADR 0010): set or clear the Community a Learner joined through. Audited.
+#[component]
+fn CommunityPicker(id: String, current: Option<String>, note: RwSignal<Option<(bool, String)>>, refresh: Callback<()>) -> impl IntoView {
+    let codes = RwSignal::new(Vec::<(String, String)>::new());
+    spawn_local(async move {
+        let r = api::get("/api/admin/communities").await;
+        if let Some(v) = r.parse::<Vec<crate::communities::Community>>() {
+            codes.set(v.into_iter().map(|c| (c.code, c.partner_name)).collect());
+        }
+    });
+    let choice = RwSignal::new(current.clone().unwrap_or_default());
+    let unchanged = StoredValue::new(current.unwrap_or_default());
+    let id = StoredValue::new(id);
+    let save = move |_| {
+        let code = choice.get_untracked();
+        spawn_local(async move {
+            let body = if code.is_empty() { json!({ "code": null }) } else { json!({ "code": code }) };
+            let r = api::post(&format!("/api/admin/learners/{}/community", id.get_value()), body).await;
+            note.set(Some(if r.ok() { (true, "Community changed.".into()) } else { (false, r.message()) }));
+            if let Some(panel) = document().get_element_by_id("learner-panel") {
+                panel.set_scroll_top(0);
+            }
+            refresh.run(());
+        });
+    };
+    view! {
+        <section class="mt-4 rounded-card bg-surface p-3 shadow-card">
+            <label class="block text-callout font-semibold" for="learner-community">"Community"</label>
+            <p class="text-footnote text-text-muted">"Set from their Invite Request when they joined. Change it only to fix a mistake; it's audited."</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+                <select id="learner-community" class=format!("{FIELD} max-w-xs") on:change=move |ev| choice.set(event_target_value(&ev))>
+                    <option value="" selected=move || choice.get().is_empty()>"None"</option>
+                    {move || codes.get().into_iter().map(|(c, n)| { let v = c.clone(); let sel = c.clone(); view! { <option value=v selected=move || choice.get() == sel>{format!("{n} ({c})")}</option> } }).collect_view()}
+                </select>
+                <button type="button" class=PILL_GHOST disabled=move || choice.get() == unchanged.get_value() on:click=save>"Change"</button>
+            </div>
+        </section>
     }
 }
 

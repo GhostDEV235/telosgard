@@ -386,7 +386,7 @@ Pricing and payments are deferred; this builds Partners and attribution without 
 
 - [x] **C0: Docs.** Plan rewritten, decisions record, ADR 0010, Partner / Community / Paused in CONTEXT.md
 - [x] **C1: Database and Worker.** `communities` table (permanent code, Partner name, bio EN/FR, photo in R2, active/paused); Invite Requests tagged when `ref` is an active Community's code; the Community copied to the Learner when an account is created from an answered request; public `GET /api/communities/:code` (active only: name, bio, photo); permissions `communities.manage` (Owner) and `communities.view` (Owner, Support)
-- [ ] **C2: Dashboard.** Communities section (create, edit, pause, numbers per Community); Invite Requests show and filter by Community; Owner can change a Learner's Community (audited)
+- [x] **C2: Dashboard.** Communities section (create, edit, pause, numbers per Community); Invite Requests show and filter by Community; Owner can change a Learner's Community (audited)
 - [ ] **C3: Landing page.** Partner banner for `?ref=<code>` (both languages); footer line "Trader with a community? Email contact@telosgard.com."
 - [ ] **C4: App.** Settings → "You joined through [Partner]'s community."
 - [ ] **C5: Legal drafts.** `docs/legal/partner.en.md` / `partner.fr.md` for review; Community paragraph in the privacy notice drafts
