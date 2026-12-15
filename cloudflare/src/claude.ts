@@ -108,7 +108,7 @@ export function mapApiError(e: unknown): ClaudeError {
   if (e instanceof ClaudeError) return e;
   if (e instanceof Anthropic.RateLimitError) return new ClaudeError(429, "rate_limited", "Professor Aurel is busy. Try again in a minute.");
   if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
-    return new ClaudeError(503, "not_granted", "Professor Aurel isn't set up on the server (the API key is missing or invalid).");
+    return new ClaudeError(503, "tutor_key_rejected", "Anthropic rejected the server's API key (expired, revoked or not permitted).");
   }
   if (e instanceof Anthropic.BadRequestError) return new ClaudeError(400, "invalid_request", "Professor Aurel couldn't accept that request.");
   if (e instanceof Anthropic.APIConnectionError) return new ClaudeError(503, "unavailable", "Couldn't reach Professor Aurel.");

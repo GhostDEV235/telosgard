@@ -90,7 +90,7 @@ pub fn GraderLab() -> impl IntoView {
                 ..base
             }, false),
             Err(e) => {
-                let stop = matches!(e, grading::GradeError::Platform(platform::PlatformError::NotGranted | platform::PlatformError::RateLimited));
+                let stop = matches!(e, grading::GradeError::Platform(platform::PlatformError::NotGranted | platform::PlatformError::TutorNoKey | platform::PlatformError::TutorKeyRejected | platform::PlatformError::RateLimited));
                 (Outcome { error: Some(e.describe()), ..base }, stop)
             }
         }

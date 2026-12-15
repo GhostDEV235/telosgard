@@ -250,7 +250,7 @@ async function claude(request: Request, env: Env, who: Identity, mode: Mode, mak
   if (!isStaff(roleOf(env, who)) && (await maintenance(env.DB)).on) {
     return fail(503, "maintenance", "Telosgard is being updated. Professor Aurel will be back shortly.");
   }
-  if (!env.ANTHROPIC_API_KEY) return fail(503, "not_granted", "Professor Aurel isn't set up on the server yet.");
+  if (!env.ANTHROPIC_API_KEY) return fail(503, "tutor_no_key", "Professor Aurel isn't set up: the server has no API key.");
   let body: { prompt?: unknown; tier?: unknown };
   try {
     body = await request.json();

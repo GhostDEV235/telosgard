@@ -18,7 +18,7 @@ impl GradeError {
     pub fn describe(&self) -> String {
         match self {
             GradeError::Platform(PlatformError::NotGranted) => {
-                t("Professor Aurel can't grade right now: you may be signed out, or he isn't set up on the server yet. Nothing was graded.", "Le Professeur Aurel ne peut pas corriger pour l’instant : ta session a peut-être expiré, ou il n’est pas encore configuré sur le serveur. Rien n’a été corrigé.").into()
+                t("Professor Aurel can't grade right now: you're signed out. Reload the page and sign in again. Nothing was graded.", "Le Professeur Aurel ne peut pas corriger pour l’instant : ta session est fermée. Recharge la page et reconnecte-toi. Rien n’a été corrigé.").into()
             }
             GradeError::Platform(e) => ts(format!("{} Nothing was graded.", e.describe()), format!("{} Rien n’a été corrigé.", e.describe())),
             GradeError::Unreadable(_) => t("Professor Aurel's reply didn't come back in the expected shape. Nothing was graded; try again.", "La réponse du Professeur Aurel n’est pas revenue sous la forme attendue. Rien n’a été corrigé ; réessaie.").into(),
@@ -64,7 +64,7 @@ pub async fn grade(lesson: &Lesson, answer: &str) -> Result<GradeResult, GradeEr
 pub async fn judge(input: &telosgard_core::adherence::AdherenceInput<'_>) -> Result<telosgard_core::adherence::AdherenceResult, String> {
     let prompt = localize_prompt(telosgard_core::adherence::build_adherence_prompt(input));
     let v = platform::sample_json(&prompt, "default").await.map_err(|e| match e {
-        PlatformError::NotGranted => t("Professor Aurel can't judge right now: you may be signed out, or he isn't set up on the server yet. Nothing was judged.", "Le Professeur Aurel ne peut pas juger pour l’instant : ta session a peut-être expiré, ou il n’est pas encore configuré sur le serveur. Rien n’a été jugé.").to_string(),
+        PlatformError::NotGranted => t("Professor Aurel can't judge right now: you're signed out. Reload the page and sign in again. Nothing was judged.", "Le Professeur Aurel ne peut pas juger pour l’instant : ta session est fermée. Recharge la page et reconnecte-toi. Rien n’a été jugé.").to_string(),
         e => ts(format!("{} Nothing was judged.", e.describe()), format!("{} Rien n’a été jugé.", e.describe())),
     })?;
     telosgard_core::adherence::parse_adherence(&v).map_err(|_| t("Professor Aurel's verdict didn't come back in the expected shape. Nothing was judged; try again.", "Le verdict du Professeur Aurel n’est pas revenu sous la forme attendue. Rien n’a été jugé ; réessaie.").to_string())
@@ -81,7 +81,7 @@ pub async fn practice(lessons: &[&Lesson], avoid: &[String]) -> Result<Vec<telos
     let ids: Vec<u8> = lessons.iter().map(|l| l.id).collect();
     let prompt = localize_prompt(build_practice_prompt(&sources, 5, &avoid));
     let v = platform::sample_json(&prompt, "default").await.map_err(|e| match e {
-        PlatformError::NotGranted => t("Professor Aurel can't write questions right now: you may be signed out, or he isn't set up on the server yet.", "Le Professeur Aurel ne peut pas écrire de questions pour l’instant : ta session a peut-être expiré, ou il n’est pas encore configuré sur le serveur.").to_string(),
+        PlatformError::NotGranted => t("Professor Aurel can't write questions right now: you're signed out. Reload the page and sign in again.", "Le Professeur Aurel ne peut pas écrire de questions pour l’instant : ta session est fermée. Recharge la page et reconnecte-toi.").to_string(),
         e => ts(format!("{} No questions were written.", e.describe()), format!("{} Aucune question n’a été écrite.", e.describe())),
     })?;
     parse_practice(&v, 5, &ids, &avoid).map_err(|_| t("Professor Aurel's questions didn't come back in a usable shape. Try again.", "Les questions du Professeur Aurel ne sont pas revenues sous une forme utilisable. Réessaie.").to_string())
@@ -103,7 +103,7 @@ pub async fn ask_step(l: &Lesson, step: usize, question: &str) -> Result<(String
     };
     match platform::sample_text(&localize_prompt(build_tutor_prompt(&input)), "default").await {
         Ok(r) => clean_answer(&r.text).map(|a| (a, r.truncated)).ok_or_else(|| t("Professor Aurel sent back an empty answer. Try asking again.", "Le Professeur Aurel a renvoyé une réponse vide. Repose ta question.").to_string()),
-        Err(PlatformError::NotGranted) => Err(t("Professor Aurel can't answer right now: you may be signed out, or he isn't set up on the server yet.", "Le Professeur Aurel ne peut pas répondre pour l’instant : ta session a peut-être expiré, ou il n’est pas encore configuré sur le serveur.").into()),
+        Err(PlatformError::NotGranted) => Err(t("Professor Aurel can't answer right now: you're signed out. Reload the page and sign in again.", "Le Professeur Aurel ne peut pas répondre pour l’instant : ta session est fermée. Recharge la page et reconnecte-toi.").into()),
         Err(e) => Err(e.describe()),
     }
 }
