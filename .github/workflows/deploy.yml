@@ -77,10 +77,16 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail # a failed upload must fail the step, despite the pipe to tee
           npx wrangler versions upload --preview-alias "pr-${{ github.event.number }}" | tee upload.log
-          url=$(grep -oE 'https://pr-[^ ]+\.workers\.dev' upload.log | head -1)
+          url=$(grep -oE 'https://pr-[^ ]+\.workers\.dev' upload.log | head -1 || true)
+          # The workers.dev address is off, so Cloudflare may give no link. That isn't a failure.
+          if [ -z "$url" ]; then
+            echo "No preview link: the version uploaded, but preview URLs are off for this Worker." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
-          [ -n "$url" ] && gh pr comment "${{ github.event.number }}" --repo "${{ github.repository }}" --edit-last --create-if-none --body "Preview: $url (uses the live database; no migrations applied)"
+          gh pr comment "${{ github.event.number }}" --repo "${{ github.repository }}" --edit-last --create-if-none --body "Preview: $url (uses the live database; no migrations applied)"
 
       - name: Migrate and deploy (main)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
