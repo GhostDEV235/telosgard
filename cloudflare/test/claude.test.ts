@@ -1,4 +1,5 @@
 import { env } from "cloudflare:test";
+import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { dailyLimit, handle, type Env } from "../src/index";
 import { extractJson, MODEL, type MessagesClient } from "../src/claude";
@@ -44,11 +45,19 @@ async function ask(mode: "json" | "text", reply: Reply, opts: { user?: string | 
 
 describe("Claude through the Worker", () => {
   it("needs a signed-in user and a configured key", async () => {
-    expect((await ask("json", { text: "{}" }, { user: null })).status).toBe(401);
+    const out = await ask("json", { text: "{}" }, { user: null });
+    expect([out.status, out.data.code]).toEqual([401, "not_granted"]);
     const r = await ask("json", { text: "{}" }, { key: null });
     expect(r.status).toBe(503);
-    expect(r.data.code).toBe("not_granted");
+    expect(r.data.code).toBe("tutor_no_key");
     expect(r.calls).toHaveLength(0);
+  });
+
+  it("says when Anthropic rejects the key, apart from being signed out", async () => {
+    for (const status of [401, 403]) {
+      const r = await ask("json", { error: Anthropic.APIError.generate(status, undefined, "rejected", new Headers()) });
+      expect([r.status, r.data.code]).toEqual([503, "tutor_key_rejected"]);
+    }
   });
 
   it("sends a fixed model and the tier's effort, with no fallbacks (Haiku 5.5 rejects them)", async () => {

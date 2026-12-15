@@ -46,6 +46,10 @@ extern "C" {
 pub enum PlatformError {
     /// The capability isn't granted or isn't available in this view (preview, signed out, declined).
     NotGranted,
+    /// The Worker has no Anthropic API key. Signing in again won't help.
+    TutorNoKey,
+    /// Anthropic rejected the Worker's API key (expired, revoked or not permitted).
+    TutorKeyRejected,
     /// Transient: network or platform. Already retried once in the bridge.
     Unavailable,
     /// Access withdrawn while the page was open. Terminal for this page load.
@@ -66,6 +70,8 @@ impl PlatformError {
     fn from_code(code: &str, message: String) -> PlatformError {
         match code {
             "not_granted" | "capability_disabled" | "capability_removed" | "not_declared" | "sampling_disabled" | "session_expired" => PlatformError::NotGranted,
+            "tutor_no_key" => PlatformError::TutorNoKey,
+            "tutor_key_rejected" => PlatformError::TutorKeyRejected,
             "revoked" => PlatformError::Revoked,
             "quota_exceeded" => PlatformError::Quota(message),
             "resource_exhausted" | "rate_limited" => PlatformError::RateLimited,
@@ -82,6 +88,8 @@ impl PlatformError {
     pub fn describe(&self) -> String {
         match self {
             PlatformError::NotGranted => t("This isn't available in this view (permission not granted, or signed out).", "Ce n’est pas disponible ici (autorisation refusée, ou session fermée).").into(),
+            PlatformError::TutorNoKey => t("Professor Aurel isn't set up: the server has no API key. This isn't your account, and signing in again won't help.", "Le Professeur Aurel n’est pas configuré : le serveur n’a pas de clé API. Ton compte n’est pas en cause, et te reconnecter n’y changera rien.").into(),
+            PlatformError::TutorKeyRejected => t("Professor Aurel is offline: the server's API key was rejected (expired or revoked). This isn't your account, and signing in again won't help.", "Le Professeur Aurel est hors ligne : la clé API du serveur a été refusée (expirée ou révoquée). Ton compte n’est pas en cause, et te reconnecter n’y changera rien.").into(),
             PlatformError::Unavailable => t("Couldn't reach Telosgard's server. Check your connection and try again.", "Impossible de joindre le serveur de Telosgard. Vérifie ta connexion et réessaie.").into(),
             PlatformError::Revoked => t("Access to this page changed. Reload to continue.", "L’accès à cette page a changé. Recharge-la pour continuer.").into(),
             PlatformError::Quota(_) => t("Storage is full. Nothing new can be saved.", "Le stockage est plein. Plus rien de nouveau ne peut être enregistré.").into(),
